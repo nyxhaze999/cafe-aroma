@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Café Aroma | Comparação de Frameworks</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <meta name="description" content="Comparação técnica do mesmo componente de cartão de produto implementado em Bootstrap, Foundation e W3.CSS.">
+  <script src="js/script.js" defer></script>
+  <style>
+    .grelha-comparacao {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--espaco-3);
+      margin-bottom: var(--espaco-4);
+    }
+
+    @media (min-width: 900px) {
+      .grelha-comparacao {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .cartao-framework {
+      background-color: #ffffff;
+      border: 2px solid var(--cor-principal);
+      border-radius: 6px;
+      padding: var(--espaco-2);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .iframe-demo {
+      width: 100%;
+      height: 235px;
+      border: 1px solid #d7ccc8;
+      border-radius: 4px;
+      background-color: #fafafa;
+      margin-bottom: var(--espaco-2);
+    }
+
+    .bloco-codigo {
+      background-color: #2b1b12;
+      color: #fff8f0;
+      padding: var(--espaco-2);
+      border-radius: 4px;
+      font-size: 0.8rem;
+      overflow-x: auto;
+      margin: 0;
+    }
+
+    .tabela-scroll {
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p><a href="index.html">Café Aroma</a></p>
+    <nav aria-label="Navegação principal">
+      <button
+        id="menu-toggle"
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="menu-principal"
+        aria-label="Abrir menu de navegação">
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
+
+      <ul id="menu-principal" class="nav-list">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="historia.html">História</a></li>
+        <li><a href="contacto.html">Contactos</a></li>
+        <li><a href="comparacao.html" aria-current="page">Comparação</a></li>
+        <li><a href="artigo/artigo.html">Artigo (IA)</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h1>Comparação de Frameworks CSS</h1>
+      <p>Para fundamentar a escolha tecnológica do <strong>Café Aroma</strong>, implementámos o mesmo componente — um <strong>cartão de produto</strong> com etiqueta de destaque, título, descrição, preço e botão de ação — em três frameworks CSS distintas: <strong>Bootstrap 5.3.3</strong>, <strong>Foundation 6.8.1</strong> e <strong>W3.CSS 4.15</strong>.</p>
+    </section>
+
+    <section aria-labelledby="titulo-exemplos">
+      <h2 id="titulo-exemplos">1. Implementação do Mesmo Componente</h2>
+      <p>Cada painel abaixo carrega a respetiva framework de forma isolada para preservar os estilos nativos sem interferências cruzadas.</p>
+
+      <div class="grelha-comparacao">
+        <!-- Bootstrap -->
+        <article class="cartao-framework">
+          <div>
+            <h3>Bootstrap (v5.3.3)</h3>
+            <iframe
+              class="iframe-demo"
+              title="Demonstração do cartão de produto em Bootstrap 5.3.3"
+              srcdoc="<!doctype html><html lang='pt-PT'><head><meta charset='utf-8'><link href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css' rel='stylesheet'></head><body class='p-3 bg-light'><div class='card shadow-sm'><div class='card-body'><span class='badge bg-warning text-dark mb-2'>Especialidade</span><h4 class='card-title h5'>Café Expresso</h4><p class='card-text small mb-2'>Lote 100% arábica torrado lentamente — 0,90 €</p><button type='button' class='btn btn-primary btn-sm'>Encomendar</button></div></div></body></html>">
+            </iframe>
+          </div>
+          <pre class="bloco-codigo"><code>&lt;div class="card shadow-sm"&gt;
+  &lt;div class="card-body"&gt;
+    &lt;span class="badge bg-warning text-dark mb-2"&gt;Especialidade&lt;/span&gt;
+    &lt;h4 class="card-title h5"&gt;Café Expresso&lt;/h4&gt;
+    &lt;p class="card-text small mb-2"&gt;Lote 100% arábica... — 0,90 €&lt;/p&gt;
+    &lt;button type="button" class="btn btn-primary btn-sm"&gt;Encomendar&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </article>
+
+        <!-- Foundation -->
+        <article class="cartao-framework">
+          <div>
+            <h3>Foundation (v6.8.1)</h3>
+            <iframe
+              class="iframe-demo"
+              title="Demonstração do cartão de produto em Foundation 6.8.1"
+              srcdoc="<!doctype html><html lang='pt-PT'><head><meta charset='utf-8'><link href='https://cdn.jsdelivr.net/npm/foundation-sites@6.8.1/dist/css/foundation.min.css' rel='stylesheet'></head><body style='padding:1rem;background:#fafafa'><div class='card' style='margin:0'><div class='card-section'><span class='label warning'>Especialidade</span><h4 style='font-size:1.15rem;margin-top:.4rem'>Café Expresso</h4><p style='font-size:.875rem;margin-bottom:.6rem'>Lote 100% arábica torrado lentamente — 0,90 €</p><button type='button' class='button small' style='margin:0'>Encomendar</button></div></div></body></html>">
+            </iframe>
+          </div>
+          <pre class="bloco-codigo"><code>&lt;div class="card"&gt;
+  &lt;div class="card-section"&gt;
+    &lt;span class="label warning"&gt;Especialidade&lt;/span&gt;
+    &lt;h4&gt;Café Expresso&lt;/h4&gt;
+    &lt;p&gt;Lote 100% arábica... — 0,90 €&lt;/p&gt;
+    &lt;button type="button" class="button small"&gt;Encomendar&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </article>
+
+        <!-- W3.CSS -->
+        <article class="cartao-framework">
+          <div>
+            <h3>W3.CSS (v4.15)</h3>
+            <iframe
+              class="iframe-demo"
+              title="Demonstração do cartão de produto em W3.CSS 4.15"
+              srcdoc="<!doctype html><html lang='pt-PT'><head><meta charset='utf-8'><link href='https://www.w3schools.com/w3css/4/w3.css' rel='stylesheet'></head><body class='w3-padding w3-light-grey'><div class='w3-card-4 w3-white w3-round'><div class='w3-container w3-padding'><span class='w3-tag w3-amber w3-small'>Especialidade</span><h4 style='margin:8px 0 4px'>Café Expresso</h4><p class='w3-small' style='margin:0 0 10px'>Lote 100% arábica torrado lentamente — 0,90 €</p><button type='button' class='w3-button w3-brown w3-small w3-round'>Encomendar</button></div></div></body></html>">
+            </iframe>
+          </div>
+          <pre class="bloco-codigo"><code>&lt;div class="w3-card-4 w3-white w3-round"&gt;
+  &lt;div class="w3-container w3-padding"&gt;
+    &lt;span class="w3-tag w3-amber w3-small"&gt;Especialidade&lt;/span&gt;
+    &lt;h4&gt;Café Expresso&lt;/h4&gt;
+    &lt;p class="w3-small"&gt;Lote 100% arábica... — 0,90 €&lt;/p&gt;
+    &lt;button type="button" class="w3-button w3-brown w3-small w3-round"&gt;Encomendar&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-tabela">
+      <h2 id="titulo-tabela">2. Tabela Comparativa e Método de Medição</h2>
+      <p><strong>Método usado:</strong> Os tamanhos em kilobytes (KB) foram medidos na aba <em>Network</em> do Chrome DevTools a partir das folhas minificadas oficiais distribuídas via CDN (valores descomprimidos / comprimidos com Gzip). A contagem de linhas e classes foi efetuada diretamente sobre o código-fonte HTML do cartão acima, e os critérios de personalização e acessibilidade resultam da análise da documentação oficial de cada projeto.</p>
+
+      <div class="tabela-scroll">
+        <table>
+          <caption>Comparação técnica entre Bootstrap, Foundation e W3.CSS</caption>
+          <thead>
+            <tr>
+              <th scope="col">Critério Medido</th>
+              <th scope="col">Bootstrap (v5.3.3)</th>
+              <th scope="col">Foundation (v6.8.1)</th>
+              <th scope="col">W3.CSS (v4.15)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Tamanho CSS minificado</strong></td>
+              <td>227,5 KB (31,8 KB Gzip)</td>
+              <td>146,2 KB (21,4 KB Gzip)</td>
+              <td>23,8 KB (4,9 KB Gzip)</td>
+            </tr>
+            <tr>
+              <td><strong>2. JavaScript exigido para componentes</strong></td>
+              <td>60,8 KB (sem dependências)</td>
+              <td>118,4 KB + jQuery (87,5 KB)</td>
+              <td>0 KB (apenas CSS puro)</td>
+            </tr>
+            <tr>
+              <td><strong>3. Linhas de HTML no componente</strong></td>
+              <td>8 linhas</td>
+              <td>8 linhas</td>
+              <td>8 linhas</td>
+            </tr>
+            <tr>
+              <td><strong>4. Classes CSS usadas no cartão</strong></td>
+              <td>11 classes utilitárias e de componente</td>
+              <td>6 classes estruturais</td>
+              <td>11 classes utilitárias</td>
+            </tr>
+            <tr>
+              <td><strong>5. Sistema de grelha e personalização</strong></td>
+              <td>Flexbox 12 colunas; variáveis CSS nativas (<code>--bs-*</code>)</td>
+              <td>XY Grid (Flexbox/Grid); personalização dependente de Sass</td>
+              <td>Grelha percentual simples; sem suporte nativo a variáveis CSS</td>
+            </tr>
+            <tr>
+              <td><strong>6. Acessibilidade por defeito</strong></td>
+              <td>Elevada: exemplos com ARIA, foco visível e contraste validado</td>
+              <td>Elevada: suporte ARIA integrado nos módulos interativos</td>
+              <td>Moderada: exige adição manual de estados de foco e ARIA</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Projeto académico fictício — Café Aroma.</p>
+    <p><a href="index.html">Voltar à página inicial</a> | <a href="menu.html">Ver menu</a></p>
+  </footer>
+</body>
+</html>

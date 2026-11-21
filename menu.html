@@ -4,51 +4,50 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Café Aroma | Menu</title>
-  <!-- Bootstrap CSS CDN -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-  <!-- Tua folha de estilos personalizada -->
   <link rel="stylesheet" href="css/estilos.css">
-  <meta name="description" content="Explore o menu fictício do Café Aroma, com cafés, bebidas e sugestões de pastelaria.">
+  <meta name="description" content="Explore o menu do Café Aroma, com cafés de especialidade, bebidas quentes, bolos e pastelaria artesanal.">
   <script src="js/script.js" defer></script>
 </head>
 <body>
   <header>
     <p><a href="index.html">Café Aroma</a></p>
-      <nav aria-label="Navegação principal">
-        <button 
-          id="menu-toggle" 
-          class="menu-toggle" 
-          aria-expanded="false" 
-          aria-controls="menu-principal"
-          aria-label="Abrir menu de navegação">
-          <span class="hamburger-bar"></span>
-          <span class="hamburger-bar"></span>
-          <span class="hamburger-bar"></span>
-       </button>
-       
-        <ul id="menu-principal" class="nav-list">
-          <li><a href="index.html">Início</a></li>
-          <li><a href="menu.html" aria-current="page">Menu</a></li>
-          <li><a href="historia.html">História</a></li>
-          <li><a href="contacto.html">Contactos</a></li>
-          <li><a href="artigo/artigo.html">Artigo (IA)</a></li>
-        </ul>
-      </nav>
-    </header>
+    <nav aria-label="Navegação principal">
+      <button
+        id="menu-toggle"
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="menu-principal"
+        aria-label="Abrir menu de navegação">
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
+
+      <ul id="menu-principal" class="nav-list">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="menu.html" aria-current="page">Menu</a></li>
+        <li><a href="historia.html">História</a></li>
+        <li><a href="contacto.html">Contactos</a></li>
+        <li><a href="comparacao.html">Comparação</a></li>
+        <li><a href="artigo/artigo.html">Artigo (IA)</a></li>
+      </ul>
+    </nav>
+  </header>
 
   <main class="container my-4">
     <h1 class="mb-3">O nosso menu</h1>
-    <p class="text-muted">Estas sugestões e preços são exemplos fictícios para o projeto académico.</p>
+    <p>Sugestões diárias preparadas com ingredientes selecionados (valores fictícios no âmbito do projeto académico).</p>
 
-    <!-- Secção de Bebidas em Grelha -->
     <section class="mb-5">
-      <h2>Bebidas</h2>
+      <h2>Destaques de Bebidas</h2>
       <div class="row g-3">
         <div class="col-12 col-md-4">
           <div class="card h-100 p-3 shadow-sm">
             <div class="card-body">
               <h3 class="card-title h5">Expresso</h3>
-              <p class="card-text text-success fw-bold">0,90 €</p>
+              <p class="card-text small">Lote 100% arábica de torra média, aromático e encorpado.</p>
+              <p class="card-text fw-bold mb-0">0,90 €</p>
             </div>
           </div>
         </div>
@@ -56,27 +55,28 @@
           <div class="card h-100 p-3 shadow-sm">
             <div class="card-body">
               <h3 class="card-title h5">Galão</h3>
-              <p class="card-text text-success fw-bold">1,60 €</p>
+              <p class="card-text small">Café expresso combinado com leite vaporizado cremoso.</p>
+              <p class="card-text fw-bold mb-0">1,60 €</p>
             </div>
           </div>
         </div>
         <div class="col-12 col-md-4">
           <div class="card h-100 p-3 shadow-sm">
             <div class="card-body">
-              <h3 class="card-title h5">Chá</h3>
-              <p class="card-text text-success fw-bold">1,40 €</p>
+              <h3 class="card-title h5">Infusão de Ervas</h3>
+              <p class="card-text small">Seleção biológica de camomila, hortelã-pimenta ou cidreira.</p>
+              <p class="card-text fw-bold mb-0">1,40 €</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Secção de Tabela de Preços -->
     <section class="mb-5">
-      <h2>Tabela geral</h2>
+      <h2>Tabela Geral de Preços</h2>
       <div class="table-responsive">
         <table class="table table-striped table-bordered align-middle">
-          <caption>Exemplo de preços do Café Aroma</caption>
+          <caption>Preçário completo de bebidas e pastelaria do Café Aroma</caption>
           <thead>
             <tr>
               <th scope="col">Produto</th>
@@ -96,16 +96,30 @@
               <td>1,60 €</td>
             </tr>
             <tr>
-              <td>Bolo do dia</td>
+              <td>Infusão de Ervas</td>
+              <td>Bebida</td>
+              <td>1,40 €</td>
+            </tr>
+            <tr>
+              <td>Pastel de Nata</td>
+              <td>Pastelaria</td>
+              <td>1,30 €</td>
+            </tr>
+            <tr>
+              <td>Bolo do dia (fatia)</td>
               <td>Pastelaria</td>
               <td>2,20 €</td>
+            </tr>
+            <tr>
+              <td>Torrada em pão rústico</td>
+              <td>Pequeno-almoço</td>
+              <td>1,80 €</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- Sugestão com Imagem -->
     <section class="mb-4">
       <h2>Uma sugestão para acompanhar o café</h2>
       <div class="row align-items-center">
@@ -116,15 +130,15 @@
           </figure>
         </div>
         <div class="col-12 col-md-6">
-          <p>Consulte também <a href="historia.html">a história do Café Aroma</a> para saber mais sobre o nosso conceito e origem.</p>
+          <p>Todos os nossos bolos são confecionados diariamente na cafetaria. Consulte também <a href="historia.html">a história do Café Aroma</a> para conhecer a nossa filosofia.</p>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="bg-light text-center py-3 mt-4 border-top">
-    <p class="mb-1">Projeto académico fictício — Café Aroma.</p>
-    <p class="mb-0"><a href="index.html">Voltar à página inicial</a></p>
+  <footer>
+    <p>Projeto académico fictício — Café Aroma.</p>
+    <p><a href="index.html">Voltar à página inicial</a></p>
   </footer>
 </body>
 </html>

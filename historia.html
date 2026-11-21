@@ -5,62 +5,65 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Café Aroma | A nossa história</title>
   <link rel="stylesheet" href="css/estilos.css">
-  <meta name="description" content="Descubra a história fictícia, os valores e o ambiente do Café Aroma.">
+  <meta name="description" content="Descubra a história, os valores e o ambiente acolhedor do Café Aroma.">
   <script src="js/script.js" defer></script>
 </head>
 <body>
   <header>
     <p><a href="index.html">Café Aroma</a></p>
-      <nav aria-label="Navegação principal">
-        <button 
-          id="menu-toggle" 
-          class="menu-toggle" 
-          aria-expanded="false" 
-          aria-controls="menu-principal"
-          aria-label="Abrir menu de navegação">
-          <span class="hamburger-bar"></span>
-          <span class="hamburger-bar"></span>
-          <span class="hamburger-bar"></span>
-       </button>
-       
-        <ul id="menu-principal" class="nav-list">
-          <li><a href="index.html" aria-current="page">Início</a></li>
-          <li><a href="menu.html">Menu</a></li>
-          <li><a href="historia.html">História</a></li>
-          <li><a href="contacto.html">Contactos</a></li>
-          <li><a href="artigo/artigo.html">Artigo (IA)</a></li>
-        </ul>
-      </nav>
-    </header>
+    <nav aria-label="Navegação principal">
+      <button
+        id="menu-toggle"
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="menu-principal"
+        aria-label="Abrir menu de navegação">
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
+
+      <ul id="menu-principal" class="nav-list">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="historia.html" aria-current="page">História</a></li>
+        <li><a href="contacto.html">Contactos</a></li>
+        <li><a href="comparacao.html">Comparação</a></li>
+        <li><a href="artigo/artigo.html">Artigo (IA)</a></li>
+      </ul>
+    </nav>
+  </header>
 
   <main>
     <article>
       <h1>A nossa história</h1>
-      <p>O Café Aroma é uma cafetaria fictícia criada para um projeto académico. A sua ideia é simples: oferecer um espaço confortável onde as pessoas possam conversar, estudar ou fazer uma pausa.</p>
+      <p>O Café Aroma nasceu com o propósito de criar um refúgio tranquilo no coração da cidade, onde estudantes, trabalhadores e vizinhos possam conversar, ler ou simplesmente apreciar um bom café sem pressas.</p>
 
       <section>
         <h2>O que nos inspira</h2>
-        <p>Valorizamos a hospitalidade, a qualidade das bebidas e a importância dos pequenos momentos do dia.</p>
+        <p>Valorizamos a hospitalidade genuína, a seleção cuidada dos grãos e a importância dos pequenos rituais do quotidiano.</p>
         <ul>
-          <li>Receber cada pessoa com simpatia.</li>
-          <li>Servir bebidas preparadas no momento.</li>
-          <li>Criar um ambiente confortável para diferentes ocasiões.</li>
+          <li><strong>Proximidade:</strong> Receber cada visitante com simpatia e atenção personalizada.</li>
+          <li><strong>Qualidade:</strong> Trabalhar com lotes de café torrados artesanalmente e pastelaria fresca do dia.</li>
+          <li><strong>Conforto:</strong> Manter um ambiente luminoso, acessível e adaptado tanto ao convívio como ao estudo.</li>
         </ul>
       </section>
 
       <section>
         <h2>Um ambiente acolhedor</h2>
-        <figure>
-          <img src="imagens/mesas.svg" alt="Mesas de madeira organizadas numa zona de convívio de uma cafetaria">
-          <figcaption>Um espaço imaginado para conversar e relaxar.</figcaption>
-        </figure>
-        <figure>
-          <img src="imagens/graos-cafe.svg" alt="Grãos de café torrados junto de uma chávena">
-          <figcaption>O café é o centro da nossa inspiração.</figcaption>
-        </figure>
+        <div class="grelha-conteudo">
+          <figure>
+            <img src="imagens/mesas.svg" alt="Mesas de madeira organizadas numa zona de convívio de uma cafetaria">
+            <figcaption>Um espaço imaginado para conversar e relaxar.</figcaption>
+          </figure>
+          <figure>
+            <img src="imagens/graos-cafe.svg" alt="Grãos de café torrados junto de uma chávena">
+            <figcaption>O café é o centro da nossa inspiração.</figcaption>
+          </figure>
+        </div>
       </section>
 
-      <p>Veja as nossas sugestões na página do <a href="menu.html">menu</a>.</p>
+      <p>Explore as nossas bebidas e sugestões na página do <a href="menu.html">menu</a> ou <a href="contacto.html">reserve a sua mesa</a>.</p>
     </article>
   </main>
 

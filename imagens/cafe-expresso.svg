@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480" role="img" aria-labelledby="title desc">
-<title id="title">☕</title><desc id="desc">Café expresso</desc>
+<title id="title">Café expresso</title><desc id="desc">Café expresso</desc>
 <rect width="800" height="480" rx="24" fill="#ead2b0"/>
 <circle cx="400" cy="190" r="105" fill="#fffaf2" opacity=".85"/>
 <path d="M320 160 h145 v85 q0 35 -35 35 h-75 q-35 0 -35 -35z" fill="#4b2e20"/>
