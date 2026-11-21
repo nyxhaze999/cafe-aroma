@@ -4,37 +4,28 @@
 - **Unidade curricular:** Programação Web — Cliente
 - **Tema:** Website de uma cafetaria fictícia
 - **Nome do projeto:** Café Aroma
-- **Elementos do grupo:** Tiago Bilotti Nunes e Brian Miguel Guerreiro Almeida
+- **Elementos do grupo:** Tiago Bilotti Nunes (`nyxhaze999`) e Brian Miguel Guerreiro Almeida (`TokoyamiShadow`)
 - **Público-alvo:** Pessoas da comunidade local, estudantes, trabalhadores e visitantes que procuram café, pequenos-almoços e pastelaria.
 
 ## Objetivo
-Criar um website estático, acessível e responsivo para apresentar a cafetaria, o seu menu e a sua história.
+Criar um website estático, acessível (WCAG 2.2) e responsivo para apresentar a cafetaria, o seu menu, a sua história, os contactos, a comparação técnica de frameworks CSS e um artigo académico sobre Inteligência Artificial e Acessibilidade Web.
 
-## Páginas da E1
-- `index.html` — página inicial
-- `menu.html` — menu e tabela de preços
-- `historia.html` — história e galeria
+## Páginas do sítio
+- `index.html` — página inicial e destaques do espaço
+- `menu.html` — menu, cartões de bebidas e tabela geral de preços
+- `historia.html` — história, valores e ambiente da cafetaria
+- `contacto.html` — morada, horário e formulário de contacto/reservas
+- `comparacao.html` — comparação técnica do mesmo componente em Bootstrap, Foundation e W3.CSS
+- `artigo/artigo.html` — artigo sobre IA e Acessibilidade Web com estudo empírico sobre atributos `alt`
 
 ## Tecnologias e Frameworks
-- **HTML5 e CSS3** (folha de estilos externa em `css/estilos.css`)
-- **Framework CSS:** Bootstrap (Versão 5.3.3)
-- **JavaScript** (para interatividade e controlo de componentes dinâmicos)
+- **HTML5 semântico e CSS3** (folha de estilos externa em `css/estilos.css`, baseada em `docs/guia-estilo.md`)
+- **Framework CSS adotada:** Bootstrap v5.3.3 (via CDN, justificada em `docs/decisao-framework.md`)
+- **JavaScript (Vanilla JS):** `js/script.js` para interatividade do menu responsivo e validações
 
-## Estrutura
-- `imagens/` — imagens usadas nas páginas
-- `docs/` — sitemap, wireframes, checklist e registo de contribuição
-
-## Tecnologias nesta fase
-“HTML5 e CSS3 (folha de estilos externa em css/estilos.css, baseada no guia de estilo em docs/guia-estilo.md). JavaScript será acrescentado nas entregas seguintes.” Acrescenta também a pasta css/ à secção “Estrutura”
-
-## Como visualizar
-Abrir `index.html` num navegador. Para validar, enviar cada página para o [Validador HTML do W3C](https://validator.w3.org/).
-
-## Decisões iniciais
-- Navegação comum nas três páginas.
-- Um título de página único e um único `h1` em cada página.
-- Conteúdo em português europeu.
-- Texto alternativo descritivo para imagens informativas.
-
-## Contribuições
-O registo de contribuição está em `docs/contribuicao-E1.md`.
+## Estrutura do repositório
+- `artigo/` — artigo académico em HTML
+- `css/` — folha de estilos personalizada
+- `js/` — scripts de interatividade
+- `imagens/` — recursos gráficos vetoriais (`SVG`)
+- `docs/` — planeamento, guia de estilo, decisão de framework, relatórios de auditoria/validação, checklists e registos de contribuição
