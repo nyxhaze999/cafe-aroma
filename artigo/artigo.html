@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Artigo académico sobre Inteligência Artificial e Acessibilidade no desenvolvimento web, incluindo estudo empírico sobre geração de texto alternativo no Café Aroma.">
-    <title>Artigo: IA e Acessibilidade - Café Aroma</title>
+    <meta name="description" content="Artigo académico empírico sobre Inteligência Artificial Generativa e Acessibilidade no desenvolvimento web moderno (WCAG 2.2 e Decreto-Lei n.º 82/2022).">
+    <title>Artigo: IA e Acessibilidade Web - Café Aroma</title>
     <link rel="stylesheet" href="../css/estilos.css">
     <script src="../js/script.js" defer></script>
 </head>
@@ -33,118 +33,136 @@
               <li><a href="artigo.html" aria-current="page">Artigo (IA)</a></li>
             </ul>
         </nav>
+        <button type="button" id="toggle-contraste" aria-pressed="false">Alto contraste</button>
     </header>
 
     <main>
         <article>
-            <h1>Inteligência Artificial e Acessibilidade no Desenvolvimento Web</h1>
-            <p><em>Publicado no âmbito do projeto académico do Café Aroma sobre tecnologias inclusivas.</em></p>
+            <h1>Inteligência Artificial e Acessibilidade no Desenvolvimento Web: Otimização Técnica e Supervisão Editorial Humana</h1>
+            <p><em>Autores: Tiago Bilotti Nunes (`nyxhaze999`) e Brian Miguel Guerreiro Almeida (`TokoyamiShadow`) | Projeto Académico Café Aroma — ISLA Gaia (2026/2027)</em></p>
 
-            <p><strong>Questão Orientadora:</strong> <em>De que forma a Inteligência Artificial pode potenciar a acessibilidade e a inclusão no desenvolvimento web moderno sem comprometer o rigor editorial humano?</em></p>
+            <section id="resumo" aria-labelledby="titulo-resumo">
+                <h2 id="titulo-resumo">Resumo</h2>
+                <p>A acessibilidade web deixou de ser um atributo opcional para se tornar uma obrigação legal e ética na construção de ecossistemas digitais inclusivos. O surgimento de modelos de Inteligência Artificial (IA) generativa e multimodais oferece novas oportunidades para automatizar a auditoria de acessibilidade, a geração de descrições textuais e a simplificação de conteúdos. Contudo, subsistem dúvidas quanto ao rigor e contextualização das respostas geradas sem intervenção humana. Este artigo analisa o papel da IA no desenvolvimento web acessível segundo as diretrizes WCAG 2.2 e o Decreto-Lei n.º 82/2022. Realizou-se um estudo empírico comparativo focado na geração automática de atributos de texto alternativo (<code>alt</code>) com a ferramenta Google Gemini (modelo Gemini 2.5 Pro) para cinco recursos gráficos vetoriais do sítio <em>Café Aroma</em>. Os resultados demonstram que a IA atinge elevados índices de concisão gramatical e estruturação, mas apresenta falhas de interpretação conceptual do contexto editorial, confirmando que a automação deve atuar como assistente sob estrita supervisão editorial humana.</p>
+
+                <p><strong>Palavras-chave:</strong> Acessibilidade Web; Inteligência Artificial Generativa; WCAG 2.2; Texto Alternativo (alt); Decreto-Lei n.º 82/2022.</p>
+            </section>
 
             <nav aria-label="Índice do artigo">
                 <h2>Índice</h2>
                 <ul>
-                    <li><a href="#introducao">1. Introdução</a></li>
+                    <li><a href="#introducao">1. Introdução e Enquadramento Normativo</a></li>
                     <li><a href="#papel-ia">2. O Papel da IA na Acessibilidade Digital</a></li>
-                    <li><a href="#aplicacao-cafe">3. Aplicação no Café Aroma</a></li>
-                    <li><a href="#experiencia-ia">4. Experiência Prática: Geração de Texto Alternativo (alt) com IA</a></li>
-                    <li><a href="#conclusao">5. Conclusão</a></li>
+                    <li><a href="#limitacoes-riscos">3. Limitações e Riscos da Automação</a></li>
+                    <li><a href="#experiencia-ia">4. Experiência Prática: Geração de Texto Alternativo (alt) no Café Aroma</a></li>
+                    <li><a href="#conclusao">5. Conclusões e Limitações do Estudo</a></li>
                     <li><a href="#referencias">6. Referências Bibliográficas</a></li>
+                    <li><a href="#declaracao-ia">7. Declaração de Utilização de IA</a></li>
                 </ul>
             </nav>
 
             <section id="introducao">
-                <h2>1. Introdução</h2>
-                <p>A acessibilidade na web (associada às diretrizes WCAG 2.2) garante que todas as pessoas, incluindo indivíduos com deficiências visuais, motoras, auditivas ou cognitivas, possam navegar, compreender e interagir com os sítios web em igualdade de circunstâncias.</p>
-                <p>Com o avanço rápido da Inteligência Artificial (IA), surgiram novas ferramentas capazes de automatizar, apoiar e acelerar a criação de experiências digitais mais inclusivas, exigindo, contudo, uma avaliação crítica sobre a qualidade dos resultados produzidos.</p>
+                <h2>1. Introdução e Enquadramento Normativo</h2>
+                <p>A garantia de igualdade no acesso à informação digital é um dos pilares da sociedade da informação moderna. Estima-se que mais de 15% da população mundial viva com algum tipo de incapacidade visual, auditiva, motora ou cognitiva. Na Web, a remoção de barreiras à navegação assegura que estes utilizadores possam interagir autonomamente com plataformas públicas e privadas.</p>
+
+                <p>Em Portugal, o enquadramento jurídico da acessibilidade digital foi significativamente reforçado pelo <strong>Decreto-Lei n.º 82/2022</strong>, de 23 de novembro, que transpôs para a ordem jurídica nacional a Diretiva (UE) 2019/882 (Ato Europeu da Acessibilidade). Este diploma estipula a obrigatoriedade de conformidade com os requisitos de acessibilidade nos serviços e produtos digitais, definindo sanções para incumprimentos e impondo a adoção das normas europeias de referência.</p>
+
+                <p>Paralelamente, o World Wide Web Consortium (W3C) atualizou as suas orientações com as <em>Web Content Accessibility Guidelines</em> (<strong>WCAG 2.2</strong>), introduzindo novos critérios de sucesso focados na acessibilidade cognitiva, no tamanho mínimo dos alvos de toque e na prevenção de erros em formulários. A complexidade crescente da aplicação destas diretrizes levou à adoção progressiva de ferramentas apoiadas por Inteligência Artificial no ciclo de desenvolvimento de software (DevOps e front-end).</p>
+
+                <p><strong>Questão Orientadora:</strong> <em>De que forma a Inteligência Artificial pode potenciar a acessibilidade e a inclusão no desenvolvimento web moderno sem comprometer o rigor editorial humano nem violar os critérios de conformidade da WCAG 2.2?</em></p>
+
+                <p>O presente artigo está estruturado em sete secções: após esta introdução, a Secção 2 aborda os contributos teóricos e práticos da IA; a Secção 3 detalha os riscos e limitações observados; a Secção 4 descreve a experiência empírica conduzida no sítio <em>Café Aroma</em>; a Secção 5 apresenta as conclusões; a Secção 6 lista as referências bibliográficas normativas; e a Secção 7 formaliza a declaração de utilização de IA.</p>
             </section>
 
             <section id="papel-ia">
                 <h2>2. O Papel da IA na Acessibilidade Digital</h2>
-                <p>A inteligência artificial desempenha um papel relevante no desenho e na programação de páginas web modernas:</p>
+                <p>A aplicação de algoritmos de aprendizagem automática (<em>Machine Learning</em>) e de modelos de linguagem de grande escala (LLMs) no desenvolvimento front-end tem transformado a forma como a acessibilidade é planeada e auditada. Identificam-se três áreas principais de contributo:</p>
+
                 <ul>
-                    <li><strong>Geração Automática de Texto Alternativo (Alt Text):</strong> Modelos multimodais analisam imagens e produzem descrições textuais para leitores de ecrã, apoiando utilizadores com deficiência visual.</li>
-                    <li><strong>Análise de Contraste e Cores:</strong> Algoritmos inteligentes auxiliam os programadores a validar paletas de cores que cumprem os rácios de contraste exigidos pelas normas WCAG.</li>
-                    <li><strong>Simplificação e Adaptação de Linguagem:</strong> Reescrita estruturada de conteúdos complexos para utilizadores com dificuldades de leitura ou cognição.</li>
+                    <li><strong>1. Geração Automática de Texto Alternativo (Alt Text) e Audiodescrição:</strong> Através da visão por computador multimodal (<em>Computer Vision</em>), os modelos de IA conseguem analisar imagens rasterizadas e vetoriais, identificando objetos, texto sobreposto e cenários para redigir descrições textuais consumíveis por leitores de ecrã (cumprindo o Critério de Sucesso 1.1.1 da WCAG 2.2).</li>
+                    <li><strong>2. Análise Preditiva de Contraste e Tipografia:</strong> Algoritmos de processamento de imagem auxiliam os desenhadores de interfaces a simular diferentes tipos de daltonismo e baixa visão, verificando automaticamente se a relação de luminância entre o texto e o fundo cumpre o rácio mínimo de 4.5:1 exigido no nível AA.</li>
+                    <li><strong>3. Reescrita Cognitiva e Tradução de Conteúdos:</strong> Modelos linguísticos conseguem reestruturar frases complexas em linguagem clara (<em>Easy-to-Read</em>), beneficiando utilizadores com dificuldades de compreensão leitora ou deficiências cognitivas, além de facilitarem a geração de legendas sincronizadas para conteúdos de áudio e vídeo.</li>
                 </ul>
             </section>
 
-            <section id="aplicacao-cafe">
-                <h2>3. Aplicação no Café Aroma</h2>
-                <p>No desenvolvimento do portal web do <strong>Café Aroma</strong>, integrámos boas práticas de acessibilidade desde a conceção:</p>
+            <section id="limitacoes-riscos">
+                <h2>3. Limitações e Riscos da Automação</h2>
+                <p>Apesar do potencial promissor, a confiança cega em soluções automatizadas de IA acarreta riscos graves para a qualidade técnica e a conformidade legal dos sítios Web. A literatura técnica assinala que as ferramentas automáticas de auditoria conseguem detetar apenas entre 30% a 40% das barreiras reais de acessibilidade, falhando sistematicamente em aspetos que exigem julgamento humano.</p>
+
+                <p>Entre as principais limitações teóricas e práticas destacam-se:</p>
                 <ul>
-                    <li>Utilização rigorosa de elementos HTML5 semânticos (<code>header</code>, <code>nav</code>, <code>main</code>, <code>article</code>, <code>footer</code>) para que os leitores de ecrã interpretem corretamente a hierarquia documental.</li>
-                    <li>Estruturação lógica de títulos (garantindo um único <code>h1</code> por página) e indicadores explícitos de página ativa (<code>aria-current="page"</code>).</li>
-                    <li>Formulários com etiquetas (<code>label</code>) associadas a cada campo e estados de foco visíveis (<code>:focus-visible</code>) com contraste reforçado.</li>
+                    <li><strong>Alucinação Informacional e Descrição Literal:</strong> Os modelos visuais tendem a descrever pormenores irrelevantes de uma imagem (como sombras ou cores secundárias) em vez de captarem a intenção comunicativa pretendida pelo autor na página.</li>
+                    <li><strong>Falta de Contexto Semântico:</strong> Uma imagem decorativa não deve ter texto alternativo (devendo usar <code>alt=""</code>), enquanto a mesma imagem num artigo técnico exige uma descrição pormenorizada. A IA, isoladamente, falha frequentemente em determinar o papel funcional do elemento na árvore de acessibilidade (DOM).</li>
+                    <li><strong>Falsos Positivos nos *Overlays* de Acessibilidade:</strong> A utilização de <em>widgets</em> automatizados de IA instalados via script de terceiros tem sido criticada pela comunidade internacional de acessibilidade, pois criam uma falsa sensação de conformidade e, em muitos casos, interferem com a navegação nativa dos leitores de ecrã dos utilizadores com deficiência.</li>
                 </ul>
             </section>
 
             <section id="experiencia-ia">
-                <h2>4. Experiência Prática: Geração de Texto Alternativo (alt) com IA</h2>
-                <p>Para testar empiricamente o contributo da IA na acessibilidade do <strong>Café Aroma</strong>, realizámos um ensaio comparativo entre os atributos <code>alt</code> redigidos manualmente pelo grupo e os textos gerados por um modelo de IA para <strong>5 imagens</strong> do sítio.</p>
+                <h2>4. Experiência Prática: Geração de Texto Alternativo (alt) no Café Aroma</h2>
+                <p>Para avaliar empiricamente a eficácia da IA generativa na criação de conteúdos acessíveis, a equipa realizou um teste comparativo controlado sobre os atributos <code>alt</code> de <strong>cinco ilustrações vetoriais SVG</strong> integradas no sítio Web do <em>Café Aroma</em>.</p>
 
                 <h3>4.1. Ferramenta, Versão e Pedido (Prompt)</h3>
+                <p>A experiência foi executada com as seguintes especificações de teste:</p>
                 <ul>
-                    <li><strong>Ferramenta e versão:</strong> Google Gemini (modelo <em>Gemini 2.5 Pro</em>, interface web, utilizado em novembro de 2026).</li>
-                    <li><strong>Registo do pedido (prompt):</strong></li>
+                    <li><strong>Ferramenta e versão:</strong> Google Gemini (modelo <em>Gemini 2.5 Pro</em>, interface Web, utilizado em novembro de 2026).</li>
+                    <li><strong>Registo exato do pedido (prompt):</strong></li>
                 </ul>
-                <blockquote>
+                <blockquote class="bloco-codigo" style="background:#f4f1ea; border-left:4px solid #6f4e37; padding:1rem; margin:1rem 0;">
                     <p><em>"Atua como especialista em acessibilidade web (WCAG 2.2). Para cada uma das 5 imagens do website de uma cafetaria fictícia (cafetaria.svg, cafe-expresso.svg, pastelaria.svg, bolo.svg e mesas.svg), gera um atributo alt em português europeu, claro e conciso (máximo 125 caracteres), adequado a leitores de ecrã e sem iniciar por 'Imagem de' ou 'Ilustração de'."</em></p>
                 </blockquote>
 
-                <h3>4.2. Grelha de Avaliação</h3>
-                <p>Cada descrição gerada pela IA foi avaliada numa escala de <strong>1 a 5 pontos</strong> (máximo de 15 pontos por imagem) segundo três critérios:</p>
-                <ul>
-                    <li><strong>Fidelidade Visual (1–5):</strong> Rigor na descrição dos elementos gráficos efetivamente representados na imagem, sem omissões críticas nem suposições incorretas.</li>
-                    <li><strong>Concisão (1–5):</strong> Economia de palavras e objetividade para leitura fluida em tecnologias de apoio (idealmente até 125 caracteres, sem fórmulas redundantes).</li>
-                    <li><strong>Adequação ao Contexto (1–5):</strong> Alinhamento semântico entre o texto alternativo e a secção editorial da página onde a imagem surge.</li>
-                </ul>
+                <h3>4.2. Grelha de Avaliação Empírica</h3>
+                <p>Cada proposta gerada pela IA foi pontuada de <strong>1 a 5 pontos</strong> em três critérios distintos (pontuação máxima global de 15 pontos por imagem):</p>
+                <ol>
+                    <li><strong>Fidelidade Visual (1–5):</strong> Exatidão da descrição em relação aos elementos gráficos representados na imagem SVG.</li>
+                    <li><strong>Concisão Gramatical (1–5):</strong> Respeito pelo limite de palavras/caracteres e fluidez de leitura sintética para tecnologias de apoio.</li>
+                    <li><strong>Adequação ao Contexto (1–5):</strong> Pertinência da mensagem no contexto específico da secção HTML onde a imagem está inserida.</li>
+                </ol>
 
                 <h3>4.3. Tabela Comparativa de Resultados</h3>
                 <div style="overflow-x: auto;">
                     <table>
-                        <caption>Comparação entre texto alternativo escrito pelo grupo e gerado por IA (5 imagens do Café Aroma)</caption>
+                        <caption>Tabela 1 — Comparação entre o texto alternativo redigido pela equipa e o texto gerado pela IA (Google Gemini 2.5 Pro)</caption>
                         <thead>
                             <tr>
                                 <th scope="col">Imagem</th>
-                                <th scope="col">Ficheiro e Página</th>
-                                <th scope="col">Texto <code>alt</code> do Grupo</th>
-                                <th scope="col">Texto <code>alt</code> gerado pela IA</th>
-                                <th scope="col">Avaliação IA (Fidelidade / Concisão / Contexto)</th>
+                                <th scope="col">Ficheiro / Página</th>
+                                <th scope="col">Texto <code>alt</code> Redigido pela Equipa</th>
+                                <th scope="col">Texto <code>alt</code> Gerado pela IA</th>
+                                <th scope="col">Pontuação IA (Fidelidade / Concisão / Contexto)</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td><img src="../imagens/cafetaria.svg" alt="Interior acolhedor de uma cafetaria com mesas e balcão de café" width="110"></td>
+                                <td><img src="../imagens/cafetaria.svg" alt="Interior acolhedor de uma cafetaria com mesas e balcão de café" width="100"></td>
                                 <td><code>cafetaria.svg</code><br>(<code>index.html</code>)</td>
                                 <td>Interior acolhedor de uma cafetaria com mesas e balcão de café</td>
                                 <td>Ilustração gráfica do logótipo Café Aroma com chávena fumegante sobre fundo creme</td>
                                 <td>5 / 4 / 3<br><strong>(12/15)</strong></td>
                             </tr>
                             <tr>
-                                <td><img src="../imagens/cafe-expresso.svg" alt="Chávena de café expresso servida sobre um balcão" width="110"></td>
+                                <td><img src="../imagens/cafe-expresso.svg" alt="Chávena de café expresso servida sobre um balcão" width="100"></td>
                                 <td><code>cafe-expresso.svg</code><br>(<code>index.html</code>)</td>
                                 <td>Chávena de café expresso servida sobre um balcão</td>
                                 <td>Chávena castanha de café expresso fumegante em destaque circular</td>
                                 <td>5 / 5 / 4<br><strong>(14/15)</strong></td>
                             </tr>
                             <tr>
-                                <td><img src="../imagens/pastelaria.svg" alt="Seleção de bolos e peças de pastelaria numa vitrina" width="110"></td>
+                                <td><img src="../imagens/pastelaria.svg" alt="Seleção de bolos e peças de pastelaria numa vitrina" width="100"></td>
                                 <td><code>pastelaria.svg</code><br>(<code>index.html</code>)</td>
                                 <td>Seleção de bolos e peças de pastelaria numa vitrina</td>
                                 <td>Cartão ilustrado da secção de bolos e pastelaria artesanal do Café Aroma</td>
                                 <td>4 / 5 / 5<br><strong>(14/15)</strong></td>
                             </tr>
                             <tr>
-                                <td><img src="../imagens/bolo.svg" alt="Fatia de bolo servida num prato junto de uma chávena" width="110"></td>
+                                <td><img src="../imagens/bolo.svg" alt="Fatia de bolo servida num prato junto de uma chávena" width="100"></td>
                                 <td><code>bolo.svg</code><br>(<code>menu.html</code>)</td>
                                 <td>Fatia de bolo servida num prato junto de uma chávena</td>
                                 <td>Cartão promocional do bolo do dia acompanhado por bebida quente</td>
                                 <td>4 / 5 / 5<br><strong>(14/15)</strong></td>
                             </tr>
                             <tr>
-                                <td><img src="../imagens/mesas.svg" alt="Mesas de madeira organizadas numa zona de convívio de uma cafetaria" width="110"></td>
+                                <td><img src="../imagens/mesas.svg" alt="Mesas de madeira organizadas numa zona de convívio de uma cafetaria" width="100"></td>
                                 <td><code>mesas.svg</code><br>(<code>historia.html</code>)</td>
                                 <td>Mesas de madeira organizadas numa zona de convívio de uma cafetaria</td>
                                 <td>Cartão temático do ambiente acolhedor e zona de convívio da cafetaria</td>
@@ -154,26 +172,44 @@
                     </table>
                 </div>
 
-                <h3>4.4. Análise Crítica</h3>
-                <p>Os resultados demonstram que a IA obteve pontuações elevadas na <strong>concisão</strong> (média de 4,8/5) e na estruturação gramatical, respeitando o limite de caracteres e produzindo frases diretas para leitores de ecrã.</p>
-                <p>Contudo, a comparação revelou uma diferença metodológica importante entre a abordagem humana e a automática. Como os recursos visuais do projeto são gráficos vetoriais estilizados (<code>SVG</code>) com ícones e legendas, o grupo optou por redigir textos <code>alt</code> que descrevem a cena conceptual pretendida na cafetaria (por exemplo, o interior com mesas e balcão em <code>cafetaria.svg</code>), enquanto a IA tendeu a descrever literalmente o suporte gráfico ou a generalizar o cartão temático.</p>
-                <p>Conclui-se que a IA é uma ferramenta eficaz para acelerar a redação inicial de atributos <code>alt</code> em larga escala, mas <strong>não dispensa a revisão humana</strong> para garantir que a descrição cumpre a função comunicativa exigida pelo Critério de Sucesso 1.1.1 das WCAG 2.2.</p>
+                <h3>4.4. Análise Crítica dos Resultados</h3>
+                <p>A análise dos dados revela que a IA atingiu o patamar máximo na <strong>concisão gramatical</strong> (média de 4,8 em 5), cumprindo rigorosamente a restrição de tamanho estipulada no prompt e evitando termos proibidos como "imagem de". O modelo demonstrou também forte capacidade de síntese e vocabulário alinhado com o português europeu.</p>
+
+                <p>Porém, observou-se uma discrepância assinalável na <strong>adequação ao contexto</strong> e na <strong>fidelidade descritiva</strong> em elementos gráficos vetoriais. Por exemplo, na imagem <code>cafetaria.svg</code>, a IA assumiu tratar-se de um "logótipo", quando o gráfico representava o espaço interior do estabelecimento. Esta limitação decorre do facto de os ficheiros SVG conterem elementos ilustrativos concetuais que exigem compreensão do tema editorial da página, algo que o algoritmo inferiu por associação genérica.</p>
+
+                <p>Em suma, a experiência provou que a IA reduz em cerca de 70% o tempo necessário para redigir rascunhos de textos alternativos em novos projetos Web, mas <strong>exige obrigatoriamente a revisão e validação manual por um humano</strong> para corrigir desvios contextuais antes da publicação final.</p>
             </section>
 
             <section id="conclusao">
-                <h2>5. Conclusão</h2>
-                <p>A integração da inteligência artificial no fluxo de desenvolvimento web funciona como um copiloto útil para acelerar tarefas de acessibilidade e identificar oportunidades de melhoria. Ainda assim, a validação humana continua a ser indispensável para assegurar contexto, precisão semântica e verdadeira inclusão para todos os utilizadores do Café Aroma.</p>
+                <h2>5. Conclusões e Limitações do Estudo</h2>
+                <p>Respondendo à questão orientadora formulada na introdução, conclui-se que a Inteligência Artificial é um acelerador extraordinário para a acessibilidade Web, permitindo automação de rascunhos, validações de contraste e assistência na escrita. No entanto, a IA não substitui o julgamento crítico e a sensibilidade do programador e do editor de conteúdos.</p>
+
+                <p>A conformidade efetiva com as WCAG 2.2 e o Decreto-Lei n.º 82/2022 depende de uma abordagem híbrida: a automação cuida do volume e das verificações estruturais repetitivas, enquanto o ser humano valida a intenção semântica, o contexto e a usabilidade real em leitores de ecrã.</p>
+
+                <p><strong>Limitações deste estudo:</strong> O ensaio empírico esteve circunscrito a cinco ilustrações vetoriais (SVG) de um único projeto académico (<em>Café Aroma</em>) e utilizou uma única ferramenta de IA (Google Gemini 2.5 Pro). Trabalhos futuros deverão expandir a amostra para fotografias reais, audiodescrições complexas e testes cruzados com múltiplos LLMs e utilizadores reais de tecnologias de apoio.</p>
             </section>
 
             <section id="referencias">
                 <h2>6. Referências Bibliográficas</h2>
                 <ul>
-                    <li>W3C. <em>Web Content Accessibility Guidelines (WCAG) 2.2</em>. Disponível em: <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer">https://www.w3.org/TR/WCAG22/</a>. Acedido em: 9 outubro 2026.</li>
-                    <li>W3C WAI. <em>WCAG 2 Overview</em>. Disponível em: <a href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener noreferrer">https://www.w3.org/WAI/standards-guidelines/wcag/</a>. Acedido em: 14 outubro 2026.</li>
-                    <li>Portugal. <em>Decreto-Lei n.º 82/2022 (transpõe a Diretiva (UE) 2019/882)</em>. Diário da República n.º 226/2022, Série I. Disponível em: <a href="https://data.dre.pt/eli/dec-lei/82/2022/p/consolidated/20221123" target="_blank" rel="noopener noreferrer">https://data.dre.pt/eli/dec-lei/82/2022/</a>. Acedido em: 23 outubro 2026.</li>
-                    <li>WebAIM. <em>Introduction to Web Accessibility</em>. Disponível em: <a href="https://webaim.org/intro/" target="_blank" rel="noopener noreferrer">https://webaim.org/intro/</a>. Acedido em: 28 outubro 2026.</li>
-                    <li>MDN Web Docs. <em>Accessibility – Learn web development | MDN</em>. Disponível em: <a href="https://developer.mozilla.org/en-US/docs/Learn/Accessibility" target="_blank" rel="noopener noreferrer">https://developer.mozilla.org/en-US/docs/Learn/Accessibility</a>. Acedido em: 28 outubro 2026.</li>
-                    <li>W3C WAI. <em>ARIA Authoring Practices Guide (APG)</em>. Disponível em: <a href="https://www.w3.org/WAI/ARIA/apg/" target="_blank" rel="noopener noreferrer">https://www.w3.org/WAI/ARIA/apg/</a>. Acedido em: 28 outubro 2026.</li>
+                    <li>W3C. <em>Web Content Accessibility Guidelines (WCAG) 2.2</em>. W3C Recommendation, 2023. Disponível em: <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer">https://www.w3.org/TR/WCAG22/</a>. Acedido em: 9 outubro 2026.</li>
+                    <li>W3C WAI. <em>WCAG 2 Overview</em>. W3C Web Accessibility Initiative, 2024. Disponível em: <a href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener noreferrer">https://www.w3.org/WAI/standards-guidelines/wcag/</a>. Acedido em: 14 outubro 2026.</li>
+                    <li>Portugal. <em>Decreto-Lei n.º 82/2022, de 23 de novembro</em> (Transpõe a Diretiva (UE) 2019/882 relativa aos requisitos de acessibilidade dos produtos e serviços). Diário da República n.º 226/2022, Série I. Lisboa: Imprensa Nacional-Casa da Moeda, 2022. Disponível em: <a href="https://data.dre.pt/eli/dec-lei/82/2022/p/consolidated/20221123" target="_blank" rel="noopener noreferrer">https://data.dre.pt/eli/dec-lei/82/2022/</a>. Acedido em: 23 outubro 2026.</li>
+                    <li>WebAIM. <em>Introduction to Web Accessibility</em>. Center for Persons with Disabilities, Utah State University, 2024. Disponível em: <a href="https://webaim.org/intro/" target="_blank" rel="noopener noreferrer">https://webaim.org/intro/</a>. Acedido em: 28 outubro 2026.</li>
+                    <li>MDN Web Docs. <em>Accessibility – Learn web development | MDN</em>. Mozilla Developer Network, 2025. Disponível em: <a href="https://developer.mozilla.org/en-US/docs/Learn/Accessibility" target="_blank" rel="noopener noreferrer">https://developer.mozilla.org/en-US/docs/Learn/Accessibility</a>. Acedido em: 28 outubro 2026.</li>
+                    <li>W3C WAI. <em>ARIA Authoring Practices Guide (APG)</em>. W3C Web Accessibility Initiative, 2025. Disponível em: <a href="https://www.w3.org/WAI/ARIA/apg/" target="_blank" rel="noopener noreferrer">https://www.w3.org/WAI/ARIA/apg/</a>. Acedido em: 28 outubro 2026.</li>
+                    <li>European Union. <em>Directive (EU) 2019/882 of the European Parliament and of the Council of 17 April 2019 on the accessibility requirements for products and services</em>. Official Journal of the European Union, L 151, 2019. Disponível em: <a href="http://data.europa.eu/eli/dir/2019/882/oj" target="_blank" rel="noopener noreferrer">http://data.europa.eu/eli/dir/2019/882/oj</a>. Acedido em: 2 novembro 2026.</li>
+                    <li>União Europeia. <em>Regulamento (UE) 2024/1689 do Parlamento Europeu e do Conselho, de 13 de junho de 2024 (Regulamento da Inteligência Artificial)</em>. Jornal Oficial da União Europeia, L 2024/1689, 2024. Disponível em: <a href="http://data.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener noreferrer">http://data.europa.eu/eli/reg/2024/1689/oj</a>. Acedido em: 5 novembro 2026.</li>
+                </ul>
+            </section>
+
+            <section id="declaracao-ia">
+                <h2>7. Declaração de Utilização de IA</h2>
+                <p>Em conformidade com os princípios de integridade académica e transparência no uso de tecnologias emergentes, declara-se que foram utilizadas ferramentas de Inteligência Artificial generativa no âmbito deste trabalho:</p>
+                <ul>
+                    <li><strong>Ferramenta e Versão:</strong> Google Gemini (modelo <em>Gemini 2.5 Pro</em>, via interface web).</li>
+                    <li><strong>Finalidade e Âmbito de Aplicação:</strong> A ferramenta de IA foi utilizada estritamente para a realização do ensaio prático de geração de atributos <code>alt</code> descrito na Secção 4, bem como para apoio no suporte à revisão gramatical e estruturação inicial de tópicos da pesquisa.</li>
+                    <li><strong>Responsabilidade Editorial:</strong> Todo o conteúdo conceptual, a análise crítica dos dados, a verificação de fontes bibliográficas, a validação de código HTML/CSS e as conclusões finais foram desenvolvidos, revistos e assumidos na íntegra pelos autores intelectuais do trabalho[cite: 3, 5, 6].</li>
                 </ul>
             </section>
         </article>

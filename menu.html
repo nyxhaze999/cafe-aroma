@@ -33,6 +33,7 @@
         <li><a href="artigo/artigo.html">Artigo (IA)</a></li>
       </ul>
     </nav>
+    <button type="button" id="toggle-contraste" aria-pressed="false">Alto contraste</button>
   </header>
 
   <main class="container my-4">
@@ -79,38 +80,45 @@
           <caption>Preçário completo de bebidas e pastelaria do Café Aroma</caption>
           <thead>
             <tr>
+		          <p id="estado-filtro" aria-live="polite"></p>
               <th scope="col">Produto</th>
               <th scope="col">Categoria</th>
               <th scope="col">Preço</th>
             </tr>
           </thead>
           <tbody>
-            <tr>
+            <tr data-categoria="Bebida">
               <td>Expresso</td>
               <td>Bebida</td>
               <td>0,90 €</td>
             </tr>
-            <tr>
+            <tr data-categoria="Bebida">
               <td>Galão</td>
               <td>Bebida</td>
               <td>1,60 €</td>
             </tr>
-            <tr>
+            <tr data-categoria="Bebida">
               <td>Infusão de Ervas</td>
               <td>Bebida</td>
               <td>1,40 €</td>
             </tr>
-            <tr>
+            <tr data-categoria="Pastelaria">
               <td>Pastel de Nata</td>
               <td>Pastelaria</td>
               <td>1,30 €</td>
             </tr>
-            <tr>
+            <tr data-categoria="Pastelaria">
               <td>Bolo do dia (fatia)</td>
               <td>Pastelaria</td>
               <td>2,20 €</td>
             </tr>
-            <tr>
+            <tr data-categoria="Pequeno-almoço">
+		<div role="group" aria-label="Filtrar produtos por categoria">
+  			<button type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+  			<button type="button" data-filtro="Bebida" aria-pressed="false">Bebida</button>
+  			<button type="button" data-filtro="Pastelaria" aria-pressed="false">Pastelaria</button>
+  			<button type="button" data-filtro="Pequeno-almoço" aria-pressed="false">Pequeno-almoço</button>
+	      	</div>
               <td>Torrada em pão rústico</td>
               <td>Pequeno-almoço</td>
               <td>1,80 €</td>

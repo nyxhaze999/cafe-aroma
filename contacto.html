@@ -32,6 +32,7 @@
               <li><a href="artigo/artigo.html">Artigo (IA)</a></li>
             </ul>
         </nav>
+        <button type="button" id="toggle-contraste" aria-pressed="false">Alto contraste</button>
     </header>
 
     <main>
@@ -48,43 +49,50 @@
 
         <section>
             <h2>Formulário de Contacto</h2>
-            <form action="#" method="POST">
-                <div>
-                    <label for="nome">Nome Completo:</label>
-                    <input type="text" id="nome" name="nome" required placeholder="Insira o seu nome">
-                </div>
+            <form id="form-contacto" action="#" method="POST" novalidate>
+  <div id="feedback-formulario" role="status" aria-live="polite" hidden></div>
 
-                <div>
-                    <label for="email">Endereço de Email:</label>
-                    <input type="email" id="email" name="email" required placeholder="exemplo@dominio.pt">
-                </div>
+  <div>
+    <label for="nome">Nome Completo:</label>
+    <input type="text" id="nome" name="nome" required aria-describedby="erro-nome" placeholder="Insira o seu nome">
+    <span id="erro-nome" hidden></span>
+  </div>
 
-                <div>
-                    <label for="telemovel">Telemóvel:</label>
-                    <input type="tel" id="telemovel" name="telemovel" pattern="[0-9]{9}" placeholder="912345678" required>
-                </div>
+  <div>
+    <label for="email">Endereço de Email:</label>
+    <input type="email" id="email" name="email" required aria-describedby="erro-email" placeholder="exemplo@dominio.pt">
+    <span id="erro-email" hidden></span>
+  </div>
 
-                <div>
-                    <label for="assunto">Motivo do Contacto:</label>
-                    <select id="assunto" name="assunto" required>
-                        <option value="">Selecione uma opção</option>
-                        <option value="reserva">Reserva de Mesa</option>
-                        <option value="evento">Marcação de Evento</option>
-                        <option value="sugestao">Sugestão ou Reclamação</option>
-                        <option value="outro">Outro assunto</option>
-                    </select>
-                </div>
+  <div>
+    <label for="telemovel">Telemóvel:</label>
+    <input type="tel" id="telemovel" name="telemovel" pattern="[0-9]{9}" data-erro-pattern="Introduza 9 dígitos (ex.: 912345678)." placeholder="912345678" required aria-describedby="erro-telemovel">
+    <span id="erro-telemovel" hidden></span>
+  </div>
 
-                <div>
-                    <label for="data-pretendida">Data Pretendida (opcional):</label>
-                    <input type="date" id="data-pretendida" name="data_pretendida">
-                </div>
+  <div>
+    <label for="assunto">Motivo do Contacto:</label>
+    <select id="assunto" name="assunto" required aria-describedby="erro-assunto">
+      <option value="">Selecione uma opção</option>
+      <option value="reserva">Reserva de Mesa</option>
+      <option value="evento">Marcação de Evento</option>
+      <option value="sugestao">Sugestão ou Reclamação</option>
+      <option value="outro">Outro assunto</option>
+    </select>
+    <span id="erro-assunto" hidden></span>
+  </div>
 
-                <div>
-                    <label for="mensagem">Mensagem:</label>
-                    <textarea id="mensagem" name="mensagem" rows="5" required placeholder="Escreva aqui a sua mensagem..."></textarea>
-                </div>
+  <div>
+    <label for="data-pretendida">Data Pretendida (opcional):</label>
+    <input type="date" id="data-pretendida" name="data_pretendida" aria-describedby="erro-data">
+    <span id="erro-data" hidden></span>
+  </div>
 
+  <div>
+    <label for="mensagem">Mensagem:</label>
+    <textarea id="mensagem" name="mensagem" rows="5" required aria-describedby="erro-mensagem" placeholder="Escreva aqui a sua mensagem..."></textarea>
+    <span id="erro-mensagem" hidden></span>
+  </div>
                 <div>
                     <input type="checkbox" id="newsletter" name="newsletter" value="sim">
                     <label for="newsletter">Deseja subscrever a nossa newsletter para receber novidades?</label>

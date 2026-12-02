@@ -428,3 +428,49 @@ body > footer p {
   padding-top: 1.5rem;
   padding-bottom: 1.5rem;
 }
+
+/* Modo de alto contraste acessível */
+.alto-contraste,
+.alto-contraste body {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.alto-contraste header,
+.alto-contraste nav,
+.alto-contraste main,
+.alto-contraste section,
+.alto-contraste article,
+.alto-contraste footer,
+.alto-contraste .card,
+.alto-contraste .cartao-framework,
+.alto-contraste .table {
+  background-color: #000000;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.alto-contraste a {
+  color: #ffe066;
+}
+
+.alto-contraste button,
+.alto-contraste input,
+.alto-contraste select,
+.alto-contraste textarea {
+  background-color: #141414;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+}
+
+.alto-contraste button[aria-pressed="true"] {
+  background-color: #ffe066;
+  color: #000000;
+  border-color: #ffe066;
+  font-weight: 700;
+}
+
+.alto-contraste :focus-visible {
+  outline: 3px solid #ffe066;
+  outline-offset: 2px;
+}
