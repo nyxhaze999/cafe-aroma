@@ -46,6 +46,7 @@
         <div class="col-12 col-md-4">
           <div class="card h-100 p-3 shadow-sm">
             <div class="card-body">
+              <span class="badge text-bg-warning mb-2">Clássico</span>
               <h3 class="card-title h5">Expresso</h3>
               <p class="card-text small">Lote 100% arábica de torra média, aromático e encorpado.</p>
               <p class="card-text fw-bold mb-0">0,90 €</p>
@@ -55,6 +56,7 @@
         <div class="col-12 col-md-4">
           <div class="card h-100 p-3 shadow-sm">
             <div class="card-body">
+              <span class="badge text-bg-secondary mb-2">Mais pedido</span>
               <h3 class="card-title h5">Galão</h3>
               <p class="card-text small">Café expresso combinado com leite vaporizado cremoso.</p>
               <p class="card-text fw-bold mb-0">1,60 €</p>
@@ -64,6 +66,7 @@
         <div class="col-12 col-md-4">
           <div class="card h-100 p-3 shadow-sm">
             <div class="card-body">
+              <span class="badge text-bg-success mb-2">Bio</span>
               <h3 class="card-title h5">Infusão de Ervas</h3>
               <p class="card-text small">Seleção biológica de camomila, hortelã-pimenta ou cidreira.</p>
               <p class="card-text fw-bold mb-0">1,40 €</p>
@@ -75,12 +78,21 @@
 
     <section class="mb-5">
       <h2>Tabela Geral de Preços</h2>
+
+      <div role="group" aria-label="Filtrar produtos por categoria" class="mb-3 d-flex flex-wrap gap-2">
+        <button type="button" class="btn btn-outline-dark" data-filtro="todos" aria-pressed="true">Todos</button>
+        <button type="button" class="btn btn-outline-dark" data-filtro="Bebida" aria-pressed="false">Bebida</button>
+        <button type="button" class="btn btn-outline-dark" data-filtro="Pastelaria" aria-pressed="false">Pastelaria</button>
+        <button type="button" class="btn btn-outline-dark" data-filtro="Pequeno-almoço" aria-pressed="false">Pequeno-almoço</button>
+      </div>
+
+      <p id="estado-filtro" aria-live="polite" class="small fw-semibold"></p>
+
       <div class="table-responsive">
         <table class="table table-striped table-bordered align-middle">
           <caption>Preçário completo de bebidas e pastelaria do Café Aroma</caption>
           <thead>
             <tr>
-		          <p id="estado-filtro" aria-live="polite"></p>
               <th scope="col">Produto</th>
               <th scope="col">Categoria</th>
               <th scope="col">Preço</th>
@@ -113,12 +125,6 @@
               <td>2,20 €</td>
             </tr>
             <tr data-categoria="Pequeno-almoço">
-		<div role="group" aria-label="Filtrar produtos por categoria">
-  			<button type="button" data-filtro="todos" aria-pressed="true">Todos</button>
-  			<button type="button" data-filtro="Bebida" aria-pressed="false">Bebida</button>
-  			<button type="button" data-filtro="Pastelaria" aria-pressed="false">Pastelaria</button>
-  			<button type="button" data-filtro="Pequeno-almoço" aria-pressed="false">Pequeno-almoço</button>
-	      	</div>
               <td>Torrada em pão rústico</td>
               <td>Pequeno-almoço</td>
               <td>1,80 €</td>
