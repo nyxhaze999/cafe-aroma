@@ -1,13 +1,20 @@
 <!doctype html>
+<!-- Define o idioma principal do documento para leitores de ecrã e motores de busca -->
 <html lang="pt-PT">
 <head>
+  <!-- Codificação de caracteres e configuração de viewport para layouts responsivos -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Café Aroma | Comparação de Frameworks</title>
+
+  <!-- Folha de estilos própria do projeto e script global carregado de forma diferida -->
   <link rel="stylesheet" href="css/estilos.css">
   <meta name="description" content="Comparação técnica do mesmo componente de cartão de produto implementado em Bootstrap, Foundation e W3.CSS.">
   <script src="js/script.js" defer></script>
+
+  <!-- Estilos locais da página de comparação: grelha em 3 colunas no desktop, cartões e iframes isolados -->
   <style>
+    /* Grelha base de 1 coluna em mobile e 3 colunas a partir de 900px */
     .grelha-comparacao {
       display: grid;
       grid-template-columns: 1fr;
@@ -21,6 +28,7 @@
       }
     }
 
+    /* Contentor de cada framework com altura equilibrada entre demonstração e código */
     .cartao-framework {
       min-width: 0;
       background-color: #ffffff;
@@ -32,6 +40,7 @@
       justify-content: space-between;
     }
 
+    /* Moldura do iframe que isola cada framework via srcdoc sem conflitos de estilos */
     .iframe-demo {
       width: 100%;
       height: 235px;
@@ -41,6 +50,7 @@
       margin-bottom: var(--espaco-2);
     }
 
+    /* Bloco de código HTML com scroll horizontal em ecrãs estreitos */
     .bloco-codigo {
       background-color: #2b1b12;
       color: #fff8f0;
@@ -51,14 +61,18 @@
       margin: 0;
     }
 
+    /* Permite deslocamento horizontal da tabela comparativa em resoluções pequenas */
     .tabela-scroll {
       overflow-x: auto;
     }
   </style>
 </head>
 <body>
+  <!-- Cabeçalho global com marca, navegação principal e botão de alternância de contraste -->
   <header>
     <p><a href="index.html">Café Aroma</a></p>
+
+    <!-- Navegação principal com botão hambúrguer acessível para ecrãs móveis -->
     <nav aria-label="Navegação principal">
       <button
         id="menu-toggle"
@@ -66,11 +80,13 @@
         aria-expanded="false"
         aria-controls="menu-principal"
         aria-label="Abrir menu de navegação">
+        <!-- Traços decorativos do ícone hambúrguer -->
         <span class="hamburger-bar"></span>
         <span class="hamburger-bar"></span>
         <span class="hamburger-bar"></span>
       </button>
 
+      <!-- Lista de navegação com aria-current="page" a identificar a página ativa -->
       <ul id="menu-principal" class="nav-list">
         <li><a href="index.html">Início</a></li>
         <li><a href="menu.html">Menu</a></li>
@@ -80,20 +96,26 @@
         <li><a href="artigo/artigo.html">Artigo (IA)</a></li>
       </ul>
     </nav>
+
+    <!-- Botão controlado por js/script.js para alternar o modo de alto contraste -->
     <button type="button" id="toggle-contraste" aria-pressed="false">Alto contraste</button>
   </header>
 
+  <!-- Conteúdo principal da comparação técnica entre Bootstrap, Foundation e W3.CSS -->
   <main>
+    <!-- Introdução com o objetivo da análise e descrição do componente avaliado -->
     <section>
       <h1>Comparação de Frameworks CSS</h1>
       <p>Para fundamentar a escolha tecnológica do <strong>Café Aroma</strong>, implementámos o mesmo componente — um <strong>cartão de produto</strong> com etiqueta de destaque, título, descrição, preço e botão de ação — em três frameworks CSS distintas: <strong>Bootstrap 5.3.3</strong>, <strong>Foundation 6.8.1</strong> e <strong>W3.CSS 4.15</strong>.</p>
     </section>
 
+    <!-- Secção 1: Demonstração visual isolada em iframe e respetivo excerto HTML por framework -->
     <section aria-labelledby="titulo-exemplos">
       <h2 id="titulo-exemplos">1. Implementação do Mesmo Componente</h2>
       <p>Cada painel abaixo carrega a respetiva framework de forma isolada para preservar os estilos nativos sem interferências cruzadas.</p>
 
       <div class="grelha-comparacao">
+        <!-- Coluna 1: Implementação com Bootstrap 5.3.3 -->
         <article class="cartao-framework">
           <div>
             <h3>Bootstrap (v5.3.3)</h3>
@@ -113,6 +135,7 @@
 &lt;/div&gt;</code></pre>
         </article>
 
+        <!-- Coluna 2: Implementação com Foundation 6.8.1 -->
         <article class="cartao-framework">
           <div>
             <h3>Foundation (v6.8.1)</h3>
@@ -132,6 +155,7 @@
 &lt;/div&gt;</code></pre>
         </article>
 
+        <!-- Coluna 3: Implementação com W3.CSS 4.15 -->
         <article class="cartao-framework">
           <div>
             <h3>W3.CSS (v4.15)</h3>
@@ -153,10 +177,12 @@
       </div>
     </section>
 
+    <!-- Secção 2: Metodologia de medição e tabela comparativa por critérios técnicos -->
     <section aria-labelledby="titulo-tabela">
       <h2 id="titulo-tabela">2. Tabela Comparativa e Método de Medição</h2>
       <p><strong>Método usado:</strong> Os tamanhos em kilobytes (KB) foram medidos na aba <em>Network</em> do Chrome DevTools a partir das folhas minificadas oficiais distribuídas via CDN (valores descomprimidos / comprimidos com Gzip). A contagem de linhas e classes foi efetuada diretamente sobre o código-fonte HTML do cartão acima, e os critérios de personalização e acessibilidade resultam da análise da documentação oficial de cada projeto.</p>
 
+      <!-- Tabela comparativa com 6 critérios objetivos entre as três frameworks -->
       <div class="tabela-scroll">
         <table>
           <caption>Comparação técnica entre Bootstrap, Foundation e W3.CSS</caption>
@@ -211,6 +237,7 @@
     </section>
   </main>
 
+  <!-- Rodapé global com identificação do projeto académico e atalhos rápidos -->
   <footer>
     <p>Projeto académico fictício — Café Aroma.</p>
     <p><a href="index.html">Voltar à página inicial</a> | <a href="menu.html">Ver menu</a></p>

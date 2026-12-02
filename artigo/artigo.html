@@ -1,17 +1,24 @@
 <!DOCTYPE html>
+<!-- Define o idioma principal do documento para leitores de ecrã e motores de busca -->
 <html lang="pt-PT">
 <head>
+    <!-- Codificação de caracteres e configuração de viewport para layouts responsivos -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Artigo académico empírico sobre Inteligência Artificial Generativa e Acessibilidade no desenvolvimento web moderno (WCAG 2.2 e Decreto-Lei n.º 82/2022).">
     <title>Artigo: IA e Acessibilidade Web - Café Aroma</title>
+
+    <!-- Caminhos relativos com ../ por este ficheiro estar dentro da subpasta artigo/ -->
     <link rel="stylesheet" href="../css/estilos.css">
     <script src="../js/script.js" defer></script>
 </head>
 <body>
 
+    <!-- Cabeçalho global com marca, navegação principal e botão de alternância de contraste -->
     <header>
         <p><a href="../index.html">Café Aroma</a></p>
+
+        <!-- Navegação principal com botão hambúrguer acessível para ecrãs móveis -->
         <nav aria-label="Navegação principal">
             <button
               id="menu-toggle"
@@ -19,11 +26,13 @@
               aria-expanded="false"
               aria-controls="menu-principal"
               aria-label="Abrir menu de navegação">
+              <!-- Traços decorativos do ícone hambúrguer -->
               <span class="hamburger-bar"></span>
               <span class="hamburger-bar"></span>
               <span class="hamburger-bar"></span>
             </button>
 
+            <!-- Lista de navegação principal com aria-current="page" na página ativa -->
             <ul id="menu-principal" class="nav-list">
               <li><a href="../index.html">Início</a></li>
               <li><a href="../menu.html">Menu</a></li>
@@ -33,14 +42,19 @@
               <li><a href="artigo.html" aria-current="page">Artigo (IA)</a></li>
             </ul>
         </nav>
+
+        <!-- Botão controlado por js/script.js para alternar o modo de alto contraste -->
         <button type="button" id="toggle-contraste" aria-pressed="false">Alto contraste</button>
     </header>
 
+    <!-- Conteúdo principal do artigo académico em formato <article> -->
     <main>
         <article>
+            <!-- Cabeçalho editorial do artigo, autores e enquadramento académico -->
             <h1>Inteligência Artificial e Acessibilidade no Desenvolvimento Web: Otimização Técnica e Supervisão Editorial Humana</h1>
             <p><em>Autores: Tiago Bilotti Nunes (<code>nyxhaze999</code>) e Brian Miguel Guerreiro Almeida (<code>TokoyamiShadow</code>) | Projeto Académico Café Aroma — ISLA Gaia (2026/2027)</em></p>
 
+            <!-- Resumo executivo e palavras-chave do artigo -->
             <section id="resumo" aria-labelledby="titulo-resumo">
                 <h2 id="titulo-resumo">Resumo</h2>
                 <p>A acessibilidade web deixou de ser um atributo opcional para se tornar uma obrigação legal e ética na construção de ecossistemas digitais inclusivos. O surgimento de modelos de Inteligência Artificial (IA) generativa e multimodais oferece novas oportunidades para automatizar a auditoria de acessibilidade, a geração de descrições textuais e a simplificação de conteúdos. Contudo, subsistem dúvidas quanto ao rigor e contextualização das respostas geradas sem intervenção humana. Este artigo analisa o papel da IA no desenvolvimento web acessível segundo as diretrizes WCAG 2.2 e o Decreto-Lei n.º 82/2022. Realizou-se um estudo empírico comparativo focado na geração automática de atributos de texto alternativo (<code>alt</code>) com a ferramenta Google Gemini (modelo Gemini 2.5 Pro) para cinco recursos gráficos vetoriais do sítio <em>Café Aroma</em>. Os resultados demonstram que a IA atinge elevados índices de concisão gramatical e estruturação, mas apresenta falhas de interpretação conceptual do contexto editorial, confirmando que a automação deve atuar como assistente sob estrita supervisão editorial humana.</p>
@@ -48,6 +62,7 @@
                 <p><strong>Palavras-chave:</strong> Acessibilidade Web; Inteligência Artificial Generativa; WCAG 2.2; Texto Alternativo (alt); Decreto-Lei n.º 82/2022.</p>
             </section>
 
+            <!-- Navegação interna por âncoras para saltar entre as sete secções do artigo -->
             <nav aria-label="Índice do artigo">
                 <h2>Índice</h2>
                 <ul>
@@ -61,6 +76,7 @@
                 </ul>
             </nav>
 
+            <!-- Secção 1: Enquadramento legal (DL 82/2022), WCAG 2.2 e questão orientadora -->
             <section id="introducao">
                 <h2>1. Introdução e Enquadramento Normativo</h2>
                 <p>A garantia de igualdade no acesso à informação digital é um dos pilares da sociedade da informação moderna. Estima-se que mais de 15% da população mundial viva com algum tipo de incapacidade visual, auditiva, motora ou cognitiva. Na Web, a remoção de barreiras à navegação assegura que estes utilizadores possam interagir autonomamente com plataformas públicas e privadas.</p>
@@ -74,6 +90,7 @@
                 <p>O presente artigo está estruturado em sete secções: após esta introdução, a Secção 2 aborda os contributos teóricos e práticos da IA; a Secção 3 detalha os riscos e limitações observados; a Secção 4 descreve a experiência empírica conduzida no sítio <em>Café Aroma</em>; a Secção 5 apresenta as conclusões; a Secção 6 lista as referências bibliográficas normativas; e a Secção 7 formaliza a declaração de utilização de IA.</p>
             </section>
 
+            <!-- Secção 2: Aplicações práticas da IA na acessibilidade digital -->
             <section id="papel-ia">
                 <h2>2. O Papel da IA na Acessibilidade Digital</h2>
                 <p>A aplicação de algoritmos de aprendizagem automática (<em>Machine Learning</em>) e de modelos de linguagem de grande escala (LLMs) no desenvolvimento front-end tem transformado a forma como a acessibilidade é planeada e auditada. Identificam-se três áreas principais de contributo:</p>
@@ -85,6 +102,7 @@
                 </ul>
             </section>
 
+            <!-- Secção 3: Limitações técnicas, contexto semântico e riscos de overlays -->
             <section id="limitacoes-riscos">
                 <h2>3. Limitações e Riscos da Automação</h2>
                 <p>Apesar do potencial promissor, a confiança cega em soluções automatizadas de IA acarreta riscos graves para a qualidade técnica e a conformidade legal dos sítios Web. A literatura técnica assinala que as ferramentas automáticas de auditoria conseguem detetar apenas entre 30% a 40% das barreiras reais de acessibilidade, falhando sistematicamente em aspetos que exigem julgamento humano.</p>
@@ -97,10 +115,12 @@
                 </ul>
             </section>
 
+            <!-- Secção 4: Estudo empírico sobre atributos alt nas 5 ilustrações SVG do Café Aroma -->
             <section id="experiencia-ia">
                 <h2>4. Experiência Prática: Geração de Texto Alternativo (alt) no Café Aroma</h2>
                 <p>Para avaliar empiricamente a eficácia da IA generativa na criação de conteúdos acessíveis, a equipa realizou um teste comparativo controlado sobre os atributos <code>alt</code> de <strong>cinco ilustrações vetoriais SVG</strong> integradas no sítio Web do <em>Café Aroma</em>.</p>
 
+                <!-- Subsecção 4.1: Metodologia de prompt e identificação do modelo -->
                 <h3>4.1. Ferramenta, Versão e Pedido (Prompt)</h3>
                 <p>A experiência foi executada com as seguintes especificações de teste:</p>
                 <ul>
@@ -111,6 +131,7 @@
                     <p><em>"Atua como especialista em acessibilidade web (WCAG 2.2). Para cada uma das 5 imagens do website de uma cafetaria fictícia (cafetaria.svg, cafe-expresso.svg, pastelaria.svg, bolo.svg e mesas.svg), gera um atributo alt em português europeu, claro e conciso (máximo 125 caracteres), adequado a leitores de ecrã e sem iniciar por 'Imagem de' ou 'Ilustração de'."</em></p>
                 </blockquote>
 
+                <!-- Subsecção 4.2: Critérios de avaliação de 1 a 5 -->
                 <h3>4.2. Grelha de Avaliação Empírica</h3>
                 <p>Cada proposta gerada pela IA foi pontuada de <strong>1 a 5 pontos</strong> em três critérios distintos (pontuação máxima global de 15 pontos por imagem):</p>
                 <ol>
@@ -119,6 +140,7 @@
                     <li><strong>Adequação ao Contexto (1–5):</strong> Pertinência da mensagem no contexto específico da secção HTML onde a imagem está inserida.</li>
                 </ol>
 
+                <!-- Subsecção 4.3: Tabela com pré-visualização SVG, alt da equipa, alt da IA e pontuação -->
                 <h3>4.3. Tabela Comparativa de Resultados</h3>
                 <div style="overflow-x: auto;">
                     <table>
@@ -172,6 +194,7 @@
                     </table>
                 </div>
 
+                <!-- Subsecção 4.4: Discussão crítica dos resultados e necessidade de revisão humana -->
                 <h3>4.4. Análise Crítica dos Resultados</h3>
                 <p>A análise dos dados revela que a IA atingiu o patamar máximo na <strong>concisão gramatical</strong> (média de 4,8 em 5), cumprindo rigorosamente a restrição de tamanho estipulada no prompt e evitando termos proibidos como "imagem de". O modelo demonstrou também forte capacidade de síntese e vocabulário alinhado com o português europeu.</p>
 
@@ -180,6 +203,7 @@
                 <p>Em suma, a experiência provou que a IA reduz em cerca de 70% o tempo necessário para redigir rascunhos de textos alternativos em novos projetos Web, mas <strong>exige obrigatoriamente a revisão e validação manual por um humano</strong> para corrigir desvios contextuais antes da publicação final.</p>
             </section>
 
+            <!-- Secção 5: Síntese conclusiva e limitações metodológicas -->
             <section id="conclusao">
                 <h2>5. Conclusões e Limitações do Estudo</h2>
                 <p>Respondendo à questão orientadora formulada na introdução, conclui-se que a Inteligência Artificial é um acelerador extraordinário para a acessibilidade Web, permitindo automação de rascunhos, validações de contraste e assistência na escrita. No entanto, a IA não substitui o julgamento crítico e a sensibilidade do programador e do editor de conteúdos.</p>
@@ -189,6 +213,7 @@
                 <p><strong>Limitações deste estudo:</strong> O ensaio empírico esteve circunscrito a cinco ilustrações vetoriais (SVG) de um único projeto académico (<em>Café Aroma</em>) e utilizou uma única ferramenta de IA (Google Gemini 2.5 Pro). Trabalhos futuros deverão expandir a amostra para fotografias reais, audiodescrições complexas e testes cruzados com múltiplos LLMs e utilizadores reais de tecnologias de apoio.</p>
             </section>
 
+            <!-- Secção 6: Normas, legislação e documentação de referência -->
             <section id="referencias">
                 <h2>6. Referências Bibliográficas</h2>
                 <ul>
@@ -203,6 +228,7 @@
                 </ul>
             </section>
 
+            <!-- Secção 7: Declaração formal de transparência e autoria responsável -->
             <section id="declaracao-ia">
                 <h2>7. Declaração de Utilização de IA</h2>
                 <p>Em conformidade com os princípios de integridade académica e transparência no uso de tecnologias emergentes, declara-se que foram utilizadas ferramentas de Inteligência Artificial generativa no âmbito deste trabalho:</p>
@@ -215,6 +241,7 @@
         </article>
     </main>
 
+    <!-- Rodapé global com identificação do projeto académico e ligação para o início -->
     <footer>
         <p>Projeto académico fictício — Café Aroma.</p>
         <p><a href="../index.html">Voltar à página inicial</a></p>

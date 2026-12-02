@@ -1,17 +1,28 @@
 <!doctype html>
+<!-- Define o idioma principal do documento para leitores de ecrã e motores de busca -->
 <html lang="pt-PT">
 <head>
+  <!-- Codificação de caracteres e configuração de viewport para layouts responsivos -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Café Aroma | Menu</title>
+
+  <!-- Folha de estilos base do Bootstrap 5.3 seguida da folha de estilos própria do projeto -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
   <link rel="stylesheet" href="css/estilos.css">
+
+  <!-- Meta descrição para SEO e resumo da página de menu -->
   <meta name="description" content="Explore o menu do Café Aroma, com cafés de especialidade, bebidas quentes, bolos e pastelaria artesanal.">
+
+  <!-- Script carregado com defer para não bloquear a renderização inicial do HTML -->
   <script src="js/script.js" defer></script>
 </head>
 <body>
+  <!-- Cabeçalho global com marca, navegação principal e botão de alternância de contraste -->
   <header>
     <p><a href="index.html">Café Aroma</a></p>
+
+    <!-- Navegação principal com botão hambúrguer acessível para ecrãs móveis -->
     <nav aria-label="Navegação principal">
       <button
         id="menu-toggle"
@@ -19,11 +30,13 @@
         aria-expanded="false"
         aria-controls="menu-principal"
         aria-label="Abrir menu de navegação">
+        <!-- Traços decorativos do ícone hambúrguer -->
         <span class="hamburger-bar"></span>
         <span class="hamburger-bar"></span>
         <span class="hamburger-bar"></span>
       </button>
 
+      <!-- Lista de navegação com aria-current="page" a identificar a página ativa -->
       <ul id="menu-principal" class="nav-list">
         <li><a href="index.html">Início</a></li>
         <li><a href="menu.html" aria-current="page">Menu</a></li>
@@ -33,16 +46,21 @@
         <li><a href="artigo/artigo.html">Artigo (IA)</a></li>
       </ul>
     </nav>
+
+    <!-- Botão controlado por js/script.js para alternar o modo de alto contraste -->
     <button type="button" id="toggle-contraste" aria-pressed="false">Alto contraste</button>
   </header>
 
+  <!-- Conteúdo principal da página de menu -->
   <main class="container my-4">
     <h1 class="mb-3">O nosso menu</h1>
     <p>Sugestões diárias preparadas com ingredientes selecionados (valores fictícios no âmbito do projeto académico).</p>
 
+    <!-- Secção de cartões em destaque com bebidas principais -->
     <section class="mb-5">
       <h2>Destaques de Bebidas</h2>
       <div class="row g-3">
+        <!-- Destaque 1: Expresso -->
         <div class="col-12 col-md-4">
           <div class="card h-100 p-3 shadow-sm">
             <div class="card-body">
@@ -53,6 +71,8 @@
             </div>
           </div>
         </div>
+
+        <!-- Destaque 2: Galão -->
         <div class="col-12 col-md-4">
           <div class="card h-100 p-3 shadow-sm">
             <div class="card-body">
@@ -63,6 +83,8 @@
             </div>
           </div>
         </div>
+
+        <!-- Destaque 3: Infusão de Ervas -->
         <div class="col-12 col-md-4">
           <div class="card h-100 p-3 shadow-sm">
             <div class="card-body">
@@ -76,9 +98,11 @@
       </div>
     </section>
 
+    <!-- Secção com filtro interativo por categoria (js/script.js) e tabela responsiva de preços -->
     <section class="mb-5">
       <h2>Tabela Geral de Preços</h2>
 
+      <!-- Grupo de botões de filtro ligados aos atributos data-filtro e aria-pressed -->
       <div role="group" aria-label="Filtrar produtos por categoria" class="mb-3 d-flex flex-wrap gap-2">
         <button type="button" class="btn btn-outline-dark" data-filtro="todos" aria-pressed="true">Todos</button>
         <button type="button" class="btn btn-outline-dark" data-filtro="Bebida" aria-pressed="false">Bebida</button>
@@ -86,8 +110,10 @@
         <button type="button" class="btn btn-outline-dark" data-filtro="Pequeno-almoço" aria-pressed="false">Pequeno-almoço</button>
       </div>
 
+      <!-- Região ao vivo (aria-live="polite") atualizada pelo JS ao filtrar os itens -->
       <p id="estado-filtro" aria-live="polite" class="small fw-semibold"></p>
 
+      <!-- Tabela de produtos com linhas identificadas por data-categoria para filtragem dinâmica -->
       <div class="table-responsive">
         <table class="table table-striped table-bordered align-middle">
           <caption>Preçário completo de bebidas e pastelaria do Café Aroma</caption>
@@ -134,6 +160,7 @@
       </div>
     </section>
 
+    <!-- Secção editorial complementar com ilustração SVG de pastelaria e ligação para a história -->
     <section class="mb-4">
       <h2>Uma sugestão para acompanhar o café</h2>
       <div class="row align-items-center">
@@ -150,6 +177,7 @@
     </section>
   </main>
 
+  <!-- Rodapé global com identificação do projeto académico e ligação para o início -->
   <footer>
     <p>Projeto académico fictício — Café Aroma.</p>
     <p><a href="index.html">Voltar à página inicial</a></p>

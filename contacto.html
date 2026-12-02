@@ -1,16 +1,25 @@
 <!DOCTYPE html>
+<!-- Define o idioma principal do documento para leitores de ecrã e motores de busca -->
 <html lang="pt-PT">
 <head>
+    <!-- Codificação de caracteres e configuração de viewport para layouts responsivos -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Entre em contacto com o Café Aroma, consulte o horário de funcionamento ou faça a sua reserva.">
     <title>Contactos - Café Aroma</title>
+    
+    <!-- Folha de estilos própria do projeto -->
     <link rel="stylesheet" href="css/estilos.css">
+    
+    <!-- Script carregado com defer para não bloquear a renderização inicial do HTML -->
     <script src="js/script.js" defer></script>
 </head>
 <body>
+    <!-- Cabeçalho global com marca, navegação principal e botão de alternância de contraste -->
     <header>
         <p><a href="index.html">Café Aroma</a></p>
+        
+        <!-- Navegação principal com botão hambúrguer acessível para ecrãs móveis -->
         <nav aria-label="Navegação principal">
             <button
               id="menu-toggle"
@@ -18,11 +27,13 @@
               aria-expanded="false"
               aria-controls="menu-principal"
               aria-label="Abrir menu de navegação">
+              <!-- Traços decorativos do ícone hambúrguer -->
               <span class="hamburger-bar"></span>
               <span class="hamburger-bar"></span>
               <span class="hamburger-bar"></span>
             </button>
 
+            <!-- Lista de navegação com aria-current="page" a identificar a página ativa -->
             <ul id="menu-principal" class="nav-list">
               <li><a href="index.html">Início</a></li>
               <li><a href="menu.html">Menu</a></li>
@@ -32,10 +43,14 @@
               <li><a href="artigo/artigo.html">Artigo (IA)</a></li>
             </ul>
         </nav>
+        
+        <!-- Botão controlado por js/script.js para alternar o modo de alto contraste -->
         <button type="button" id="toggle-contraste" aria-pressed="false">Alto contraste</button>
     </header>
 
+    <!-- Conteúdo principal da página de contactos e reservas -->
     <main>
+        <!-- Secção com informações institucionais e canais diretos de contacto -->
         <section>
             <h1>Fale Connosco</h1>
             <p>Visite-nos ou envie a sua mensagem para reservas de mesa, pedidos de eventos ou sugestões.</p>
@@ -47,29 +62,35 @@
             </ul>
         </section>
 
+        <!-- Secção do formulário com validação acessível via js/script.js (novalidate desativa validação nativa) -->
         <section>
             <h2>Formulário de Contacto</h2>
             <form id="form-contacto" action="#" method="POST" novalidate>
+              <!-- Contentor acessível para mensagens globais de feedback ao submeter (aria-live="polite") -->
               <div id="feedback-formulario" role="status" aria-live="polite" hidden></div>
 
+              <!-- Campo Nome Completo -->
               <div>
                 <label for="nome">Nome Completo:</label>
                 <input type="text" id="nome" name="nome" required aria-describedby="erro-nome" placeholder="Insira o seu nome">
                 <span id="erro-nome" hidden></span>
               </div>
 
+              <!-- Campo Endereço de Email -->
               <div>
                 <label for="email">Endereço de Email:</label>
                 <input type="email" id="email" name="email" required aria-describedby="erro-email" placeholder="exemplo@dominio.pt">
                 <span id="erro-email" hidden></span>
               </div>
 
+              <!-- Campo Telemóvel com validação de padrão regex e mensagem personalizada via data-erro-pattern -->
               <div>
                 <label for="telemovel">Telemóvel:</label>
                 <input type="tel" id="telemovel" name="telemovel" pattern="[0-9]{9}" data-erro-pattern="Introduza 9 dígitos (ex.: 912345678)." placeholder="912345678" required aria-describedby="erro-telemovel">
                 <span id="erro-telemovel" hidden></span>
               </div>
 
+              <!-- Campo de Seleção do Motivo -->
               <div>
                 <label for="assunto">Motivo do Contacto:</label>
                 <select id="assunto" name="assunto" required aria-describedby="erro-assunto">
@@ -82,23 +103,27 @@
                 <span id="erro-assunto" hidden></span>
               </div>
 
+              <!-- Campo Opcional de Data -->
               <div>
                 <label for="data-pretendida">Data Pretendida (opcional):</label>
                 <input type="date" id="data-pretendida" name="data_pretendida" aria-describedby="erro-data">
                 <span id="erro-data" hidden></span>
               </div>
 
+              <!-- Campo de Mensagem de Texto Livre -->
               <div>
                 <label for="mensagem">Mensagem:</label>
                 <textarea id="mensagem" name="mensagem" rows="5" required aria-describedby="erro-mensagem" placeholder="Escreva aqui a sua mensagem..."></textarea>
                 <span id="erro-mensagem" hidden></span>
               </div>
 
+              <!-- Caixa de Verificação para Newsletter -->
               <div>
                 <input type="checkbox" id="newsletter" name="newsletter" value="sim">
                 <label for="newsletter">Deseja subscrever a nossa newsletter para receber novidades?</label>
               </div>
 
+              <!-- Botão de submissão do formulário -->
               <div>
                 <button type="submit">Enviar Mensagem</button>
               </div>
@@ -106,6 +131,7 @@
         </section>
     </main>
 
+    <!-- Rodapé global com identificação do projeto académico e ligação para o início -->
     <footer>
         <p>Projeto académico fictício — Café Aroma.</p>
         <p><a href="index.html">Voltar à página inicial</a></p>

@@ -1,16 +1,27 @@
 <!doctype html>
+<!-- Define o idioma principal do documento para leitores de ecrã e motores de busca -->
 <html lang="pt-PT">
 <head>
+  <!-- Codificação de caracteres e configuração de viewport para layouts responsivos -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Café Aroma | A nossa história</title>
+
+  <!-- Folha de estilos própria do projeto (esta página não carrega o CSS do Bootstrap) -->
   <link rel="stylesheet" href="css/estilos.css">
+
+  <!-- Meta descrição para SEO e resumo da página de história -->
   <meta name="description" content="Descubra a história, os valores e o ambiente acolhedor do Café Aroma.">
+
+  <!-- Script carregado com defer para não bloquear a renderização inicial do HTML -->
   <script src="js/script.js" defer></script>
 </head>
 <body>
+  <!-- Cabeçalho global com marca, navegação principal e botão de alternância de contraste -->
   <header>
     <p><a href="index.html">Café Aroma</a></p>
+
+    <!-- Navegação principal com botão hambúrguer acessível para ecrãs móveis -->
     <nav aria-label="Navegação principal">
       <button
         id="menu-toggle"
@@ -18,11 +29,13 @@
         aria-expanded="false"
         aria-controls="menu-principal"
         aria-label="Abrir menu de navegação">
+        <!-- Traços decorativos do ícone hambúrguer -->
         <span class="hamburger-bar"></span>
         <span class="hamburger-bar"></span>
         <span class="hamburger-bar"></span>
       </button>
 
+      <!-- Lista de navegação com aria-current="page" a identificar a página ativa -->
       <ul id="menu-principal" class="nav-list">
         <li><a href="index.html">Início</a></li>
         <li><a href="menu.html">Menu</a></li>
@@ -32,14 +45,19 @@
         <li><a href="artigo/artigo.html">Artigo (IA)</a></li>
       </ul>
     </nav>
+
+    <!-- Botão controlado por js/script.js para alternar o modo de alto contraste -->
     <button type="button" id="toggle-contraste" aria-pressed="false">Alto contraste</button>
   </header>
 
+  <!-- Conteúdo principal da página sobre a história e identidade do espaço -->
   <main>
+    <!-- Artigo principal com narrativa, valores e galeria do ambiente -->
     <article>
       <h1>A nossa história</h1>
       <p>O Café Aroma nasceu com o propósito de criar um refúgio tranquilo no coração da cidade, onde estudantes, trabalhadores e vizinhos possam conversar, ler ou simplesmente apreciar um bom café sem pressas.</p>
 
+      <!-- Secção com os valores fundamentais da cafetaria -->
       <section>
         <h2>O que nos inspira</h2>
         <p>Valorizamos a hospitalidade genuína, a seleção cuidada dos grãos e a importância dos pequenos rituais do quotidiano.</p>
@@ -50,13 +68,17 @@
         </ul>
       </section>
 
+      <!-- Secção visual com grelha CSS própria (.grelha-conteudo) e ilustrações SVG -->
       <section>
         <h2>Um ambiente acolhedor</h2>
         <div class="grelha-conteudo">
+          <!-- Ilustração 1: Zona de mesas -->
           <figure>
             <img src="imagens/mesas.svg" alt="Mesas de madeira organizadas numa zona de convívio de uma cafetaria">
             <figcaption>Um espaço imaginado para conversar e relaxar.</figcaption>
           </figure>
+
+          <!-- Ilustração 2: Grãos de café -->
           <figure>
             <img src="imagens/graos-cafe.svg" alt="Grãos de café torrados junto de uma chávena">
             <figcaption>O café é o centro da nossa inspiração.</figcaption>
@@ -64,10 +86,12 @@
         </div>
       </section>
 
+      <!-- Chamada final para navegação para o menu ou página de contactos -->
       <p>Explore as nossas bebidas e sugestões na página do <a href="menu.html">menu</a> ou <a href="contacto.html">reserve a sua mesa</a>.</p>
     </article>
   </main>
 
+  <!-- Rodapé global com identificação do projeto académico e ligação para o início -->
   <footer>
     <p>Projeto académico fictício — Café Aroma.</p>
     <p><a href="index.html">Voltar à página inicial</a></p>

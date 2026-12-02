@@ -4,10 +4,10 @@
    ========================================================================== */
 
 /* ==========================================================================
-   1. VARIÁVEIS (cores, tipografia e espaçamentos do guia de estilo)
+1. VARIÁVEIS (cores, tipografia e espaçamentos do guia de estilo)
    ========================================================================== */
 :root {
-  /* Cores */
+  /* Paleta de cores principal e de apoio com foco em legibilidade e contraste */
   --cor-fundo: #FFF8F0;
   --cor-texto: #2B1B12;
   --cor-principal: #5A3825;
@@ -16,11 +16,11 @@
   --cor-foco: #0B5FFF;
   --cor-sobre-principal: #FFFFFF;
 
-  /* Tipografia */
+  /* Famílias tipográficas para títulos (serifa) e corpo de texto (sans-serif/sistema) */
   --fonte-titulos: Georgia, "Times New Roman", serif;
   --fonte-texto: system-ui, "Segoe UI", Arial, sans-serif;
 
-  /* Espaçamentos (unidade base de 0,5rem) */
+  /* Escala modular de espaçamentos baseada numa unidade de 0,5rem */
   --espaco-1: 0.5rem;
   --espaco-2: 1rem;
   --espaco-3: 1.5rem;
@@ -28,14 +28,23 @@
 }
 
 /* ==========================================================================
-   2. BASE (modelo de caixa, corpo da página e imagens)
+2. BASE (modelo de caixa, corpo da página e imagens)
    ========================================================================== */
+/* Evita transbordo horizontal indesejado em resoluções pequenas */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* Aplica border-box a todos os elementos e pseudo-elementos para cálculo previsível de dimensões */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
+/* Define estilos base do documento e superfície de fundo principal */
 body {
   margin: 0;
   font-family: var(--fonte-texto);
@@ -45,6 +54,7 @@ body {
   background-color: var(--cor-fundo);
 }
 
+/* Torna as imagens responsivas mantendo a proporção original */
 img {
   display: block;
   max-width: 100%; /* Garante que a imagem não excede o ecrã no telemóvel */
@@ -52,8 +62,9 @@ img {
 }
 
 /* ==========================================================================
-   3. TIPOGRAFIA (títulos, parágrafos e listas)
+3. TIPOGRAFIA (títulos, parágrafos e listas)
    ========================================================================== */
+/* Hierarquia tipográfica dos cabeçalhos com espaçamento inferior consistente */
 h1, h2, h3 {
   margin: 0 0 var(--espaco-2);
   font-family: var(--fonte-titulos);
@@ -65,13 +76,15 @@ h1 { font-size: 1.75rem; }
 h2 { font-size: 1.25rem; }
 h3 { font-size: 1.125rem; }
 
+/* Espaçamento padrão entre blocos de texto e listas */
 p, ul, ol {
   margin: 0 0 var(--espaco-2);
 }
 
 /* ==========================================================================
-   4. LIGAÇÕES, ESTADO DE FOCO E ALVOS DE TOQUE
+4. LIGAÇÕES, ESTADO DE FOCO E ALVOS DE TOQUE
    ========================================================================== */
+/* Destaque visual das hiperligações por cor e sublinhado */
 a {
   color: var(--cor-destaque);
   text-decoration: underline;
@@ -92,15 +105,16 @@ summary:focus-visible {
   outline-offset: 2px;
 }
 
-/* Alvos de toque com pelo menos 24x24 px CSS */
+/* Garante uma área mínima de toque/interação para acessibilidade */
 a, button, input, select, textarea, summary {
   min-width: 24px;
   min-height: 24px;
 }
 
 /* ==========================================================================
-   5. CABEÇALHO E NAVEGAÇÃO
+5. CABEÇALHO E NAVEGAÇÃO
    ========================================================================== */
+/* Barra superior com marca e navegação dispostas em linha flexível */
 body > header {
   position: relative; /* Garante que o menu absoluto se posiciona em relação ao cabeçalho */
   padding: var(--espaco-2) var(--espaco-3);
@@ -122,6 +136,7 @@ body > header a {
   color: var(--cor-fundo);
 }
 
+/* Contraste adequado do anel de foco sobre o fundo escuro do cabeçalho */
 body > header a:focus-visible {
   outline-color: var(--cor-fundo);
 }
@@ -131,18 +146,22 @@ nav {
 }
 
 /* ==========================================================================
-   6. CONTEÚDO PRINCIPAL (main, secções e figuras)
+6. CONTEÚDO PRINCIPAL (main, secções e figuras)
    ========================================================================== */
+/* Contentor centralizado com largura máxima de leitura */
 main {
+  width: 100%;
   max-width: 60rem;
   margin: 0 auto;
   padding: var(--espaco-3);
 }
 
+/* Separação vertical entre secções e artigos */
 section, article {
   margin-bottom: var(--espaco-3);
 }
 
+/* Estilização base de figuras, legendas e elementos expansíveis (<details>) */
 figure {
   margin: 0 0 var(--espaco-2);
 }
@@ -160,8 +179,9 @@ summary {
 }
 
 /* ==========================================================================
-   7. TABELAS
+7. TABELAS
    ========================================================================== */
+/* Estrutura de tabela de largura total com células colapsadas */
 table {
   width: 100%;
   margin-bottom: var(--espaco-3);
@@ -179,18 +199,21 @@ th, td {
   text-align: left;
 }
 
+/* Cabeçalho da tabela com fundo principal e texto claro */
 th {
-  color: var(--cor-sobre-principal) !important;
-  background-color: var(--cor-principal) !important;
+  color: var(--cor-sobre-principal);
+  background-color: var(--cor-principal);
 }
 
+/* Alternância subtil de cor nas linhas pares do corpo da tabela */
 tbody tr:nth-child(even) {
-  background-color: var(--cor-fundo-sec) !important;
+  background-color: var(--cor-fundo-sec);
 }
 
 /* ==========================================================================
-   8. FORMULÁRIOS
+8. FORMULÁRIOS
    ========================================================================== */
+/* Agrupamento visual de campos e respetiva legenda */
 fieldset {
   margin: 0 0 var(--espaco-3);
   padding: var(--espaco-2);
@@ -209,6 +232,7 @@ label {
   font-weight: bold;
 }
 
+/* Campos de entrada de texto, seleção e área de texto */
 input, select, textarea {
   width: 100%;
   max-width: 30rem;
@@ -221,6 +245,7 @@ input, select, textarea {
   border-radius: 4px;
 }
 
+/* Ajuste para caixas de verificação e botões de rádio ficarem alinhados com a etiqueta */
 input[type="checkbox"], input[type="radio"] {
   width: auto;
   margin: 0 var(--espaco-1) 0 0;
@@ -231,6 +256,7 @@ input[type="radio"] + label {
   display: inline;
 }
 
+/* Botões e submissões de formulário */
 button, input[type="submit"], input[type="reset"] {
   width: auto;
   padding: var(--espaco-1) var(--espaco-3);
@@ -248,8 +274,9 @@ button:hover, input[type="submit"]:hover, input[type="reset"]:hover {
 }
 
 /* ==========================================================================
-   9. RODAPÉ
+9. RODAPÉ
    ========================================================================== */
+/* Rodapé da página com superfície secundária e informação compacta */
 body > footer {
   margin-top: var(--espaco-4);
   padding: var(--espaco-2) var(--espaco-3);
@@ -263,8 +290,9 @@ body > footer p {
 }
 
 /* ==========================================================================
-   10. ESTILOS DO MENU HAMBÚRGUER (MOBILE-FIRST)
+10. ESTILOS DO MENU HAMBÚRGUER (MOBILE-FIRST)
    ========================================================================== */
+/* Botão de alternância do menu em ecrãs estreitos */
 .menu-toggle {
   display: flex; /* Visível nos telemóveis */
   background: transparent;
@@ -277,6 +305,7 @@ body > footer p {
   height: 28px;
 }
 
+/* Traços que compõem o ícone hambúrguer */
 .hamburger-bar {
   display: block;
   height: 3px;
@@ -285,6 +314,7 @@ body > footer p {
   border-radius: 2px;
 }
 
+/* Lista de navegação recolhida por defeito em mobile e expandida abaixo do header */
 .nav-list {
   display: none; /* Escondido por defeito até ser aberto no telemóvel */
   flex-direction: column;
@@ -317,12 +347,13 @@ body > footer p {
 
 /* Quando o JavaScript adiciona esta classe, o menu abre no telemóvel */
 .nav-list.nav-ativa {
-  display: flex !important;
+  display: flex;
 }
 
 /* ==========================================================================
-   11. GRELHA DE CONTEÚDOS
+11. GRELHA DE CONTEÚDOS
    ========================================================================== */
+/* Grelha responsiva base numa única coluna para ecrãs móveis */
 .grelha-conteudo {
   display: grid;
   grid-template-columns: 1fr; /* Mobile-first: 1 coluna */
@@ -330,7 +361,7 @@ body > footer p {
 }
 
 /* ==========================================================================
-   12. RESPONSIVIDADE (MEDIA QUERIES) - 3 Pontos de rutura
+12. RESPONSIVIDADE (MEDIA QUERIES) - 3 Pontos de rutura
    ========================================================================== */
 /* Ponto de rutura 1: Tablets pequenos (ex: 600px) */
 @media (min-width: 600px) {
@@ -343,12 +374,12 @@ body > footer p {
 @media (min-width: 900px) {
   /* Esconder o botão hambúrguer e mostrar menu horizontal com Flexbox */
   .menu-toggle {
-    display: none; 
+    display: none;
   }
-  
+
   .nav-list {
-    display: flex !important; 
-    flex-direction: row; 
+    display: flex;
+    flex-direction: row;
     position: static;
     width: auto;
     background-color: transparent;
@@ -367,75 +398,72 @@ body > footer p {
 
   /* Expandir a galeria para 3 colunas */
   .grelha-conteudo {
-    grid-template-columns: repeat(3, 1fr); 
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
 /* Ponto de rutura 3: Ecrãs grandes (ex: 1200px) */
 @media (min-width: 1200px) {
-  /* Evitar a deslocação horizontal e estabilizar as margens do layout */
+  /* Estabilizar as margens e espaçamentos do layout em ecrãs largos */
   main {
     padding: var(--espaco-4);
   }
-  
+
   /* Expandir a galeria para 4 colunas em desktops */
   .grelha-conteudo {
-    grid-template-columns: repeat(4, 1fr); 
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 
-/* ===============================================
-   13. Personalizações E6 - Bootstrap & Café Aroma
-   =============================================== */
+/* ==========================================================================
+13. PERSONALIZAÇÕES E6/E8 - COMPONENTES E CAFÉ AROMA
+   ========================================================================== */
 
-/* Cor de fundo e tipografia personalizada para a Navbar do Bootstrap */
-.navbar {
-  background-color: #3e2723 !important;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-/* Efeito de transição e elevação nos Cards do Bootstrap */
+/* Cartões do Bootstrap com elevação suave ao passar o rato */
 .card {
   border: 1px solid #d7ccc8;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 6px 12px rgba(62, 39, 35, 0.15);
+  border-color: var(--cor-principal);
+  box-shadow: 0 6px 12px rgba(43, 27, 18, 0.14);
 }
 
-/* Personalização dos botões do Bootstrap com as cores da marca */
-.btn-primary {
-  background-color: #6f4e37;
-  border-color: #6f4e37;
+/* Tipografia e legendas de componentes ativos */
+.card-title {
+  color: var(--cor-texto);
+  font-family: var(--fonte-titulos);
 }
 
-.btn-primary:hover {
-  background-color: #5c3a21;
-  border-color: #5c3a21;
+.table caption {
+  color: var(--cor-texto);
 }
 
-/* Estilização personalizada para os itens do Accordion */
-.accordion-button:not(.collapsed) {
-  background-color: #efebe9;
-  color: #3e2723;
-  font-weight: bold;
+/* Destaque da ligação da página atual na navegação */
+.nav-list a[aria-current="page"] {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
-/* Ajuste de margens e espaçamento padrão para os containers de grelha */
+/* Ajuste de espaçamento vertical nos containers Bootstrap */
 .container {
-  padding-top: 1.5rem;
-  padding-bottom: 1.5rem;
+  padding-top: var(--espaco-2);
+  padding-bottom: var(--espaco-2);
 }
 
-/* Modo de alto contraste acessível */
+/* ==========================================================================
+14. MODO DE ALTO CONTRASTE ACESSÍVEL
+   ========================================================================== */
+/* Fundo preto absoluto e texto branco quando a classe .alto-contraste está ativa */
 .alto-contraste,
 .alto-contraste body {
   background-color: #000000;
   color: #ffffff;
 }
 
+/* Garante fundo escuro, texto claro e bordas visíveis nos contentores e componentes */
 .alto-contraste header,
 .alto-contraste nav,
 .alto-contraste main,
@@ -450,10 +478,12 @@ body > footer p {
   border-color: #ffffff;
 }
 
+/* Ligações em amarelo de alto contraste para destacar sobre fundo preto */
 .alto-contraste a {
   color: #ffe066;
 }
 
+/* Controlos de formulário e botões em modo de alto contraste */
 .alto-contraste button,
 .alto-contraste input,
 .alto-contraste select,
@@ -463,6 +493,7 @@ body > footer p {
   border: 2px solid #ffffff;
 }
 
+/* Realce visual para botões pressionados (ex.: botão de alto contraste ou filtro ativo) */
 .alto-contraste button[aria-pressed="true"] {
   background-color: #ffe066;
   color: #000000;
@@ -470,6 +501,7 @@ body > footer p {
   font-weight: 700;
 }
 
+/* Anel de foco em amarelo para máxima visibilidade no modo escuro */
 .alto-contraste :focus-visible {
   outline: 3px solid #ffe066;
   outline-offset: 2px;
