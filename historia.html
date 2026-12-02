@@ -69,23 +69,34 @@
       </section>
 
       <!-- Secção visual com grelha CSS própria (.grelha-conteudo) e ilustrações SVG -->
-      <section>
-        <h2>Um ambiente acolhedor</h2>
-        <div class="grelha-conteudo">
-          <!-- Ilustração 1: Zona de mesas -->
-          <figure>
-            <img src="imagens/mesas.svg" alt="Mesas de madeira organizadas numa zona de convívio de uma cafetaria">
-            <figcaption>Um espaço imaginado para conversar e relaxar.</figcaption>
-          </figure>
+       <section>
+      <h2>Um ambiente acolhedor</h2>
+      <div class="container">
+        <div class="row">
+          <!-- Cartão 1: Zona de mesas -->
+          <div class="col-12 col-md-6 mb-4">
+            <figure class="card h-100 p-3 shadow-sm">
+              <picture>
+                <source media="(min-width: 600px)" srcset="imagens/cafe-expresso.svg">
+                <img src="imagens/mesas.svg" class="card-img-top img-fluid" alt="Mesas de madeira organizadas numa zona de convívio de uma cafetaria">
+              </picture>
+              <figcaption class="card-body text-center">Um espaço imaginado para conversar e relaxar.</figcaption>
+            </figure>
+          </div>
 
-          <!-- Ilustração 2: Grãos de café -->
-          <figure>
-            <img src="imagens/graos-cafe.svg" alt="Grãos de café torrados junto de uma chávena">
-            <figcaption>O café é o centro da nossa inspiração.</figcaption>
-          </figure>
+          <!-- Cartão 2: Grãos de café -->
+          <div class="col-12 col-md-6 mb-4">
+            <figure class="card h-100 p-3 shadow-sm">
+              <picture>
+                <source media="(min-width: 600px)" srcset="imagens/pastelaria.svg">
+                <img src="imagens/graos-cafe.svg" class="card-img-top img-fluid" alt="Grãos de café torrados junto de uma chávena">
+              </picture>
+              <figcaption class="card-body text-center">O café é o centro da nossa inspiração.</figcaption>
+            </figure>
+          </div>
         </div>
-      </section>
-
+      </div>
+    </section>
       <!-- Chamada final para navegação para o menu ou página de contactos -->
       <p>Explore as nossas bebidas e sugestões na página do <a href="menu.html">menu</a> ou <a href="contacto.html">reserve a sua mesa</a>.</p>
     </article>
